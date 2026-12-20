@@ -17,14 +17,42 @@ ISUBÜ Bilgisayar Mühendisliği · BLG-305 Web Teknolojileri ve Programlama · 
 
 ## Çalıştırma
 
-1. `FazlaISPARTA.sln` dosyasını Visual Studio 2022 ile açın.
-2. Bağlantı cümlesi `appsettings.json` içindedir (varsayılan: LocalDB, `FazlaIspartaDb`).
-3. Veritabanı katmanı eklendikten sonra (Aşama 2) Package Manager Console'da `Update-Database` çalıştırın.
-4. `F5` ile başlatın.
+1. `FazlaISPARTA.sln` dosyasını Visual Studio 2022 (17.8+) ile açın. .NET 8 SDK gerekir.
+2. Bağlantı cümlesi `appsettings.json` içindedir (varsayılan: LocalDB, veritabanı `FazlaIspartaDb`).
+3. `F5` ile başlatın. Uygulama ilk açılışta migration'ları **kendisi uygular** ve örnek verileri ekler (`Data/SeedData.cs`); `Update-Database` çalıştırmak gerekmez.
 
 - Public site: `/`
 - Yönetim paneli: `/Admin`
 - İşletme paneli: `/Isletme`
+
+### Test hesapları (seed)
+
+| Rol | E-posta | Şifre |
+|---|---|---|
+| Admin | admin@fazlaisparta.com | Admin123! |
+| İşletme (Gülbahçe Fırını) | firin@fazlaisparta.com | Isletme123! |
+| İşletme (Lavanta Pastanesi) | pastane@fazlaisparta.com | Isletme123! |
+| İşletme (Kampüs Kahve) | kafe@fazlaisparta.com | Isletme123! |
+| Öğrenci | ogrenci@fazlaisparta.com | Ogrenci123! |
+
+> Örnek paketlerin teslim saatleri, veritabanının oluşturulduğu andan 2–5 saat sonrasına ayarlanır. Paketler süresi geçince otomatik kapanır; yeni örnek veri için veritabanını silip (`Drop-Database`) uygulamayı yeniden başlatabilirsiniz.
+
+### Yayın
+
+MonsterASP.NET adımları: [`docs/YAYIN.md`](docs/YAYIN.md). Yayından önce admin şifresini değiştirin.
+
+### Rapor için
+
+- İster-kanıt tablosu: [`docs/ISTER_KANITLARI.md`](docs/ISTER_KANITLARI.md)
+- ER diyagramı (Mermaid): [`docs/ER_DIYAGRAMI.md`](docs/ER_DIYAGRAMI.md)
+- Sunum için kısa açıklamalar: [`docs/ACIKLAMALAR.md`](docs/ACIKLAMALAR.md)
+- Ekran görüntüleri: [`docs/EKRAN_GORUNTULERI.md`](docs/EKRAN_GORUNTULERI.md)
+
+## Ekstra özellikler
+
+- **Favorilerinden:** Favori işletmelerin aktif paketleri ana sayfada ayrı bölümde.
+- **Kişisel etki ve rozetler:** Kurtarılan paket, tasarruf, tahmini kg ve 6 rozet (`/Impact`).
+- **Açılış saatleri:** İşletme haftalık saatlerini girer; sitede "Şu an açık / kapalı" gösterilir.
 
 ## Klasör yapısı
 
@@ -40,7 +68,7 @@ Helpers/                     Custom Html Helper'lar
 TagHelpers/                  Custom Tag Helper'lar
 ViewComponents/              ViewComponent'ler
 Validation/                  Custom validation attribute'ları
-docs/                        Proje planı
+docs/                        Plan, rapor belgeleri, ekran görüntüleri
 ```
 
 ## Teslim notu
