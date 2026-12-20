@@ -1,0 +1,12 @@
+@{
+    var code = (int)(ViewBag.Code ?? 404);
+    ViewData["Title"] = code == 404 ? "Sayfa bulunamadı" : "Bir sorun oluştu";
+}
+<div class="container py-5">
+    <div class="fi-panel text-center mx-auto" style="max-width: 560px">
+        <div class="fi-display" style="font-size: 4rem; color: var(--fi-rose)">@code</div>
+        <h1 class="h3" style="color: var(--fi-navy)">@(code == 404 ? "Aradığınız sayfa bulunamadı" : code == 403 ? "Bu sayfaya erişim izniniz yok" : "Bir sorun oluştu")</h1>
+        <p class="text-secondary mb-4">Adres yanlış yazılmış ya da sayfa kaldırılmış olabilir.</p>
+        <a class="btn btn-primary" asp-area="" asp-controller="Home" asp-action="Index">Ana sayfaya dön</a>
+    </div>
+</div>

@@ -1,0 +1,97 @@
+@model PackageDetailsViewModel
+@{
+    var c = Model.Card;
+    ViewData["Title"] = c.Title;
+}
+<div class="container py-4 pb-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Paketler</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@c.Title</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="fi-panel p-0 overflow-hidden">
+                <div class="fi-detail-cover fi-tint-@(c.Id % 6)">
+                    <i class="bi @c.CategoryIcon" aria-hidden="true"></i>
+                    <span class="badge-off">%@c.DiscountPercent indirim</span>
+                </div>
+                <div class="p-4">
+                    <div class="fi-card-meta mb-1">@c.CategoryName</div>
+                    <h1 class="h2 mb-3" style="color: var(--fi-navy)">@c.Title</h1>
+                    <p class="mb-3">@(string.IsNullOrWhiteSpace(Model.Description) ? "Sürpriz paket: içeriği günün ürünlerine göre değişir." : Model.Description)</p>
+
+                    <div class="fi-allergen">
+                        <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+                        <div>
+                            <strong>Alerjen bilgisi</strong><br />
+                            @(string.IsNullOrWhiteSpace(Model.AllergenInfo) ? "İşletme alerjen bilgisi girmedi. Alerjiniz varsa teslimde sorun." : Model.AllergenInfo)
+                        </div>
+                    </div>
+                    <p class="small text-secondary mt-3 mb-0"><i class="bi bi-shield-check" aria-hidden="true"></i> İşletme, paketin son kullanma tarihi geçmiş ürün içermediğini onayladı.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="fi-panel">
+                @* Custom Html Helper: eski fiyat, yeni fiyat, indirim rozeti *@
+                @Html.PriceTag(c.OriginalPrice, c.DiscountedPrice)
+
+                <div class="d-flex flex-wrap gap-2 my-3">
+                    @* Custom Tag Helper'lar *@
+                    <stock-badge remaining="@c.RemainingQuantity" id="stock-badge"></stock-badge>
+                    <span class="fi-stock fi-stock-time"><i class="bi bi-hourglass-split" aria-hidden="true"></i> <countdown end-utc="@c.PickupEndUtc" expired-text="Teslim süresi doldu"></countdown></span>
+                </div>
+
+                <div class="fi-detail-row"><i class="bi bi-clock" aria-hidden="true"></i><div><strong>Teslim saati</strong><br />@c.PickupText</div></div>
+                <div class="fi-detail-row"><i class="bi bi-cash-coin" aria-hidden="true"></i><div><strong>Ödeme</strong><br />Teslimde işletmeye yapılır.</div></div>
+
+                <div id="reserve-area" class="mt-3">
+                    @if (Model.MyPickupCode != null)
+                    {
+                        <div class="fi-code-box">
+                            <span>Teslim kodun</span>
+                            <strong>@Model.MyPickupCode</strong>
+                            <a asp-controller="Reservations" asp-action="Index" class="small">Rezervasyonlarım</a>
+                        </div>
+                    }
+                    else if (!Model.IsAvailable)
+                    {
+                        <button class="btn btn-secondary w-100 btn-lg" disabled>Bu paket şu an rezerve edilemiyor</button>
+                    }
+                    else if (User.Identity?.IsAuthenticated != true)
+                    {
+                        <a class="btn btn-rose w-100 btn-lg" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Context.Request.Path">Rezerve etmek için giriş yap</a>
+                    }
+                    else if (!User.IsInRole(AppRoles.User))
+                    {
+                        <div class="alert alert-info mb-0">Rezervasyon yapmak için kullanıcı (öğrenci) hesabıyla giriş yapmalısınız.</div>
+                    }
+                    else
+                    {
+                        <button type="button" class="btn btn-rose w-100 btn-lg js-reserve" data-package-id="@c.Id"
+                                data-title="@c.Title" data-price="@HtmlHelperExtensions.FormatPrice(c.DiscountedPrice)" data-pickup="@c.PickupText">
+                            <i class="bi bi-bag-plus" aria-hidden="true"></i> Rezerve et
+                        </button>
+                    }
+                </div>
+            </div>
+
+            <a asp-controller="Businesses" asp-action="Details" asp-route-id="@c.BusinessId" class="fi-panel d-flex gap-3 align-items-center mt-3 text-decoration-none text-reset">
+                <div class="fi-biz-logo">
+                    @if (!string.IsNullOrEmpty(c.BusinessLogoPath)) { <img src="@c.BusinessLogoPath" alt="" /> } else { @c.BusinessInitial }
+                </div>
+                <div class="flex-grow-1">
+                    <strong>@c.BusinessName</strong>
+                    <div class="small text-secondary">@Model.BusinessAddress · @c.District</div>
+                    <div class="small">@Html.StarRating(c.AverageRating) @(Model.ReviewCount > 0 ? $"({Model.ReviewCount} değerlendirme)" : "")</div>
+                    <span class="fi-open @(Model.IsOpenNow ? "is-open" : "is-closed") mt-1"><i class="bi bi-circle-fill" aria-hidden="true"></i> @Model.OpenStatusText</span>
+                </div>
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </a>
+        </div>
+    </div>
+</div>

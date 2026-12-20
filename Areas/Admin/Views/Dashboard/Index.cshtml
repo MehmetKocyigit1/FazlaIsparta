@@ -1,14 +1,55 @@
+@model AdminDashboardViewModel
 @{
     ViewData["Title"] = "Dashboard";
 }
-@* Aşama 4: sayılar DashboardService'ten (veritabanından) gelecek *@
 <div class="row g-3">
-    <div class="col-sm-6 col-xl-3"><div class="fi-kpi"><span class="label">Toplam kullanıcı</span><span class="value">0</span></div></div>
-    <div class="col-sm-6 col-xl-3"><div class="fi-kpi"><span class="label">Onaylı işletme</span><span class="value">0</span></div></div>
-    <div class="col-sm-6 col-xl-3"><div class="fi-kpi"><span class="label">Aktif paket</span><span class="value">0</span></div></div>
-    <div class="col-sm-6 col-xl-3"><div class="fi-kpi"><span class="label">Bekleyen onay</span><span class="value text-rose">0</span></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="fi-kpi"><span class="label">Kullanıcı (öğrenci)</span><span class="value">@Model.UserCount</span></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="fi-kpi"><span class="label">İşletme (onaylı / toplam)</span><span class="value">@Model.ApprovedBusinessCount <small class="fs-5 text-secondary">/ @Model.BusinessCount</small></span></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="fi-kpi"><span class="label">Aktif paket / toplam</span><span class="value">@Model.ActivePackageCount <small class="fs-5 text-secondary">/ @Model.TotalPackageCount</small></span></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="fi-kpi"><span class="label">Rezervasyon (teslim edilen)</span><span class="value">@Model.ReservationCount <small class="fs-5 text-secondary">(@Model.CompletedReservationCount)</small></span></div></div>
 </div>
+
 <div class="card mt-4">
-    <div class="card-header"><h2 class="card-title h5 mb-0">Onay bekleyen işletmeler</h2></div>
-    <div class="card-body text-secondary">Şu anda onay bekleyen işletme yok.</div>
+    <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <h2 class="card-title h5 mb-0">Onay bekleyen işletmeler <span class="badge text-bg-danger ms-1">@Model.PendingBusinessCount</span></h2>
+        <a asp-controller="Businesses" asp-action="Index" asp-route-status="pending" class="btn btn-sm btn-outline-secondary">Tümünü gör</a>
+    </div>
+    <div class="card-body">
+        @if (Model.PendingBusinesses.Count == 0)
+        {
+            <p class="text-secondary mb-0">Şu anda onay bekleyen işletme yok.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead><tr><th>İşletme</th><th>Sahibi</th><th>İlçe</th><th>Başvuru</th><th class="text-end">İşlem</th></tr></thead>
+                    <tbody>
+                        @foreach (var b in Model.PendingBusinesses)
+                        {
+                            <tr>
+                                <td class="fw-semibold">@b.Name</td>
+                                <td>@b.Owner</td>
+                                <td>@b.District</td>
+                                <td>@b.CreatedAt</td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-primary js-approve" data-id="@b.Id" data-name="@b.Name"><i class="bi bi-check-lg"></i> Onayla</button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
 </div>
+@section Scripts {
+    <script>
+        $(document).on('click', '.js-approve', function () {
+            var $b = $(this);
+            fiConfirmPost({ url: '/Admin/Businesses/Approve', data: { id: $b.data('id') }, icon: 'question',
+                title: 'İşletmeyi onayla', text: $b.data('name') + ' onaylansın mı? Onaydan sonra public sitede görünür ve ilan açabilir.', confirmText: 'Onayla' },
+                function () { $b.closest('tr').fadeOut(); });
+        });
+    </script>
+}

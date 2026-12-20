@@ -1,0 +1,17 @@
+@model List<PackageCardViewModel>
+@if (Model.Count == 0)
+{
+    <div class="fi-empty">
+        <i class="bi bi-basket2 fs-1 d-block mb-2" aria-hidden="true"></i>
+        Şu anda aktif paket yok. Akşamüstü tekrar bak, işletmeler gün sonu paketlerini genelde bu saatlerde açıyor.
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var p in Model)
+        {
+            <div class="col-md-6 col-lg-4"><partial name="_PackageCard" model="p" /></div>
+        }
+    </div>
+}

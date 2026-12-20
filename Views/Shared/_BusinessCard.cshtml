@@ -1,0 +1,25 @@
+@model BusinessCardViewModel
+<article class="fi-card">
+    <a asp-area="" asp-controller="Businesses" asp-action="Details" asp-route-id="@Model.Id" class="text-decoration-none text-reset d-flex flex-column h-100">
+        <div class="d-flex gap-3 p-3 align-items-center">
+            <div class="fi-biz-logo">
+                @if (!string.IsNullOrEmpty(Model.LogoPath))
+                {
+                    <img src="@Model.LogoPath" alt="" />
+                }
+                else
+                {
+                    @Model.Initial
+                }
+            </div>
+            <div class="flex-grow-1 min-w-0">
+                <h3 class="fi-card-title mb-1">@Model.Name</h3>
+                <div class="fi-card-meta">@Model.District · @Html.StarRating(Model.AverageRating) @(Model.ReviewCount > 0 ? $"({Model.ReviewCount})" : "")</div>
+            </div>
+        </div>
+        <div class="px-3 pb-3 d-flex flex-wrap gap-2 mt-auto">
+            <span class="fi-open @(Model.IsOpenNow ? "is-open" : "is-closed")"><i class="bi bi-circle-fill" aria-hidden="true"></i> @Model.OpenStatusText</span>
+            <span class="fi-stock">@(Model.ActivePackageCount > 0 ? $"{Model.ActivePackageCount} aktif paket" : "Şu an paket yok")</span>
+        </div>
+    </a>
+</article>

@@ -1,0 +1,109 @@
+@model BusinessProfileViewModel
+@{
+    ViewData["Title"] = "İşletme profili";
+}
+<form asp-action="Index" method="post" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+    <div class="row g-4">
+        <div class="col-xl-7">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h2 class="card-title h5 mb-0">Bilgiler</h2>
+                    @if (Model.IsApproved)
+                    {
+                        <span class="badge text-bg-success">Onaylı</span>
+                    }
+                    else
+                    {
+                        <span class="badge text-bg-warning">Onay bekliyor</span>
+                    }
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label"></label>
+                        <input asp-for="Name" class="form-control" />
+                        <span asp-validation-for="Name" class="field-validation-error"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label"></label>
+                        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                        <span asp-validation-for="Description" class="field-validation-error"></span>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-6">
+                            <label asp-for="District" class="form-label"></label>
+                            <select asp-for="District" asp-items="Model.Districts" class="form-select">
+                                <option value="">Seçin</option>
+                            </select>
+                            <span asp-validation-for="District" class="field-validation-error"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="Phone" class="form-label"></label>
+                            <input asp-for="Phone" class="form-control" placeholder="0246 ..." />
+                            <span asp-validation-for="Phone" class="field-validation-error"></span>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Address" class="form-label"></label>
+                        <input asp-for="Address" class="form-control" />
+                        <span asp-validation-for="Address" class="field-validation-error"></span>
+                    </div>
+                    <div class="mb-1">
+                        <label asp-for="Logo" class="form-label"></label>
+                        <div class="d-flex align-items-center gap-3">
+                            @if (Model.LogoPath != null)
+                            {
+                                <img src="@Model.LogoPath" alt="Mevcut logo" style="width: 64px; height: 64px; object-fit: cover; border-radius: 14px" />
+                            }
+                            <input asp-for="Logo" type="file" accept=".jpg,.jpeg,.png,.webp" class="form-control" />
+                        </div>
+                        <div class="form-text">JPG, PNG ya da WEBP, en fazla 2 MB. Boş bırakırsanız mevcut logo kalır.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-5">
+            <div class="card">
+                <div class="card-header"><h2 class="card-title h5 mb-0">Açılış saatleri</h2></div>
+                <div class="card-body">
+                    <p class="small text-secondary">Sitede işletmenizin yanında "Şu an açık / kapalı" bilgisi bu saatlere göre gösterilir.</p>
+                    <table class="table table-sm align-middle mb-0">
+                        <thead><tr><th>Gün</th><th>Açılış</th><th>Kapanış</th><th class="text-center">Kapalı</th></tr></thead>
+                        <tbody>
+                            @for (var i = 0; i < Model.Hours.Count; i++)
+                            {
+                                <tr class="js-hour-row">
+                                    <td class="fw-semibold">
+                                        @Model.Hours[i].DayName
+                                        <input type="hidden" asp-for="Hours[i].DayOfWeek" />
+                                        <input type="hidden" asp-for="Hours[i].DayName" />
+                                    </td>
+                                    <td><input asp-for="Hours[i].OpenTime" type="time" class="form-control form-control-sm" /></td>
+                                    <td><input asp-for="Hours[i].CloseTime" type="time" class="form-control form-control-sm" /></td>
+                                    <td class="text-center"><input asp-for="Hours[i].IsClosed" class="form-check-input js-closed" /></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="mt-4">
+        <button type="submit" class="btn btn-primary">Kaydet</button>
+    </div>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // "Kapalı" işaretli günlerde saat kutularını pasifleştir (değerleri yine gönderilsin diye readonly).
+        function syncHours() {
+            $('.js-hour-row').each(function () {
+                var closed = $(this).find('.js-closed').is(':checked');
+                $(this).find('input[type=time]').prop('readonly', closed).toggleClass('opacity-50', closed);
+            });
+        }
+        $(document).on('change', '.js-closed', syncHours);
+        syncHours();
+    </script>
+}

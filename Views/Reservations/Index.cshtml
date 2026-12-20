@@ -1,0 +1,151 @@
+@model MyReservationsViewModel
+@{
+    ViewData["Title"] = "Rezervasyonlarım";
+}
+<div class="container py-4 pb-5">
+    <h1 class="fi-section-title mb-3">Rezervasyonlarım</h1>
+
+    @if (Model.BannedUntilText != null)
+    {
+        <div class="alert alert-danger"><i class="bi bi-exclamation-octagon" aria-hidden="true"></i> Gelinmeyen rezervasyonlar nedeniyle <strong>@Model.BannedUntilText</strong> tarihine kadar yeni rezervasyon yapamazsınız.</div>
+    }
+    else if (Model.NoShowCount > 0)
+    {
+        <div class="alert alert-warning"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> @Model.NoShowCount kez paketi almaya gelmediniz. 3 olduğunda 7 gün rezervasyon yapamazsınız.</div>
+    }
+
+    <h2 class="h4 mt-4 mb-3" style="color: var(--fi-navy)">Aktif</h2>
+    @if (Model.Active.Count == 0)
+    {
+        <div class="fi-empty">Aktif rezervasyonun yok. <a asp-controller="Packages" asp-action="Index">Paketlere göz at</a></div>
+    }
+    else
+    {
+        <div class="row g-3">
+            @foreach (var r in Model.Active)
+            {
+                <div class="col-lg-6" id="reservation-@r.Id">
+                    <div class="fi-panel h-100">
+                        <div class="d-flex justify-content-between gap-2 flex-wrap">
+                            <div>
+                                <a asp-controller="Packages" asp-action="Details" asp-route-id="@r.PackageId" class="h5 d-block mb-1 text-decoration-none">@r.PackageTitle</a>
+                                <div class="small text-secondary">@r.BusinessName · @r.BusinessAddress</div>
+                            </div>
+                            @* Custom Html Helper: duruma göre renkli rozet *@
+                            <div class="js-status">@Html.StatusBadge(r.Status)</div>
+                        </div>
+                        <div class="fi-code-box my-3">
+                            <span>Teslim kodu</span>
+                            <strong>@r.PickupCode</strong>
+                        </div>
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <div class="small">
+                                <i class="bi bi-clock" aria-hidden="true"></i> @r.PickupText<br />
+                                <i class="bi bi-hourglass-split" aria-hidden="true"></i> Teslim bitişine <countdown end-utc="@r.PickupEndUtc"></countdown>
+                            </div>
+                            <div class="text-end">
+                                <div class="fw-bold" style="color: var(--fi-navy)">@HtmlHelperExtensions.FormatPrice(r.DiscountedPrice) <span class="small text-secondary fw-normal">teslimde ödenir</span></div>
+                                @if (r.CanCancel)
+                                {
+                                    <button type="button" class="btn btn-sm btn-outline-danger mt-1 js-cancel" data-id="@r.Id" data-title="@r.PackageTitle">İptal et</button>
+                                }
+                                else
+                                {
+                                    <span class="small text-secondary">İptal süresi geçti</span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    <h2 class="h4 mt-5 mb-3" style="color: var(--fi-navy)">Geçmiş</h2>
+    @if (Model.Past.Count == 0)
+    {
+        <div class="fi-empty">Henüz geçmiş rezervasyonun yok.</div>
+    }
+    else
+    {
+        <div class="fi-panel p-0 overflow-hidden">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead class="table-light">
+                        <tr><th>Paket</th><th>İşletme</th><th>Teslim</th><th>Durum</th><th class="text-end">Puan</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var r in Model.Past)
+                        {
+                            <tr>
+                                <td>@r.PackageTitle</td>
+                                <td><a asp-controller="Businesses" asp-action="Details" asp-route-id="@r.BusinessId">@r.BusinessName</a></td>
+                                <td class="small">@r.PickupText</td>
+                                <td>@Html.StatusBadge(r.Status)</td>
+                                <td class="text-end">
+                                    @if (r.MyRating.HasValue)
+                                    {
+                                        @Html.StarRating(r.MyRating)
+                                    }
+                                    else if (r.CanReview)
+                                    {
+                                        <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#reviewModal"
+                                                data-id="@r.Id" data-title="@r.PackageTitle" data-business="@r.BusinessName">Puan ver</button>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-secondary">–</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>
+
+@* Puan verme formu (modal). Html Helper'larla oluşturulur; sunucu tarafında ReviewFormViewModel ile doğrulanır. *@
+<div class="modal fade" id="reviewModal" tabindex="-1" aria-labelledby="reviewModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" asp-action="Review" method="post">
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="reviewModalTitle">Puan ver</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+            </div>
+            <div class="modal-body">
+                <p class="text-secondary" id="reviewModalInfo"></p>
+                <input type="hidden" name="ReservationId" id="reviewReservationId" />
+                <fieldset class="mb-3">
+                    <legend class="form-label fs-6">Puanın</legend>
+                    <div class="fi-rating-input">
+                        @for (int i = 5; i >= 1; i--)
+                        {
+                            <input type="radio" name="Rating" id="rate-@i" value="@i" required />
+                            <label for="rate-@i" title="@i yıldız"><i class="bi bi-star-fill" aria-hidden="true"></i><span class="visually-hidden">@i yıldız</span></label>
+                        }
+                    </div>
+                </fieldset>
+                <label for="reviewComment" class="form-label">Yorum (isteğe bağlı)</label>
+                <textarea name="Comment" id="reviewComment" class="form-control" rows="3" maxlength="500"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Vazgeç</button>
+                <button type="submit" class="btn btn-primary">Gönder</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $('#reviewModal').on('show.bs.modal', function (e) {
+            var btn = $(e.relatedTarget);
+            $('#reviewReservationId').val(btn.data('id'));
+            $('#reviewModalInfo').text(btn.data('business') + ' · ' + btn.data('title'));
+            $(this).find('input[name="Rating"]').prop('checked', false);
+            $('#reviewComment').val('');
+        });
+    </script>
+}

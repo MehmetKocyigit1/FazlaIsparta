@@ -1,0 +1,84 @@
+@model PackageFilterViewModel
+@{
+    ViewData["Title"] = "Paketler";
+    var r = Model.Result;
+}
+<div class="container py-4 pb-5">
+    <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-3">
+        <h1 class="fi-section-title">Paketler</h1>
+        <span class="text-secondary">@r.TotalCount paket bulundu</span>
+    </div>
+
+    <div class="fi-filterbar mt-0 mb-3">
+        @await Component.InvokeAsync("CategoryMenu", new { selected = Model.Category })
+    </div>
+
+    @* Filtre formu GET ile gönderilir; seçimler URL'de kalır, sayfa paylaşılabilir. Tag Helper'lar: asp-for, asp-items *@
+    <form method="get" asp-action="Index" class="fi-panel p-3 mb-4">
+        <input type="hidden" asp-for="Category" />
+        <div class="row g-3 align-items-end">
+            <div class="col-sm-6 col-lg-3">
+                <label asp-for="District" class="form-label"></label>
+                <select asp-for="District" asp-items="Model.Districts" class="form-select">
+                    <option value="">Tüm ilçeler</option>
+                </select>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <label asp-for="MaxPrice" class="form-label"></label>
+                <div class="input-group">
+                    <input asp-for="MaxPrice" type="number" min="0" step="1" class="form-control" placeholder="Örn. 100" />
+                    <span class="input-group-text">₺</span>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <label asp-for="Sort" class="form-label"></label>
+                <select asp-for="Sort" asp-items="Model.SortOptions" class="form-select"></select>
+            </div>
+            <div class="col-sm-6 col-lg-3 d-flex gap-2">
+                <button type="submit" class="btn btn-primary flex-grow-1"><i class="bi bi-funnel" aria-hidden="true"></i> Filtrele</button>
+                <a asp-action="Index" class="btn btn-outline-secondary" title="Filtreleri temizle" aria-label="Filtreleri temizle"><i class="bi bi-x-lg"></i></a>
+            </div>
+        </div>
+    </form>
+
+    @if (r.Items.Count == 0)
+    {
+        <div class="fi-empty">
+            <i class="bi bi-search fs-1 d-block mb-2" aria-hidden="true"></i>
+            Bu filtrelere uygun paket bulunamadı. Filtreleri değiştirip tekrar deneyin.
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var p in r.Items)
+            {
+                <div class="col-md-6 col-lg-4"><partial name="_PackageCard" model="p" /></div>
+            }
+        </div>
+
+        @* Server side paging: her sayfa linki aynı filtrelerle ?page=N ister *@
+        @if (r.TotalPages > 1)
+        {
+            <nav aria-label="Sayfalar" class="mt-4">
+                <ul class="pagination justify-content-center flex-wrap">
+                    <li class="page-item @(r.HasPrevious ? "" : "disabled")">
+                        <a class="page-link" asp-action="Index" asp-route-category="@Model.Category" asp-route-district="@Model.District"
+                           asp-route-maxPrice="@Model.MaxPrice" asp-route-sort="@Model.Sort" asp-route-page="@(r.Page - 1)" aria-label="Önceki"><i class="bi bi-chevron-left"></i></a>
+                    </li>
+                    @for (int i = 1; i <= r.TotalPages; i++)
+                    {
+                        <li class="page-item @(i == r.Page ? "active" : "")">
+                            <a class="page-link" asp-action="Index" asp-route-category="@Model.Category" asp-route-district="@Model.District"
+                               asp-route-maxPrice="@Model.MaxPrice" asp-route-sort="@Model.Sort" asp-route-page="@i">@i</a>
+                        </li>
+                    }
+                    <li class="page-item @(r.HasNext ? "" : "disabled")">
+                        <a class="page-link" asp-action="Index" asp-route-category="@Model.Category" asp-route-district="@Model.District"
+                           asp-route-maxPrice="@Model.MaxPrice" asp-route-sort="@Model.Sort" asp-route-page="@(r.Page + 1)" aria-label="Sonraki"><i class="bi bi-chevron-right"></i></a>
+                    </li>
+                </ul>
+            </nav>
+        }
+    }
+</div>

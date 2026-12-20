@@ -1,0 +1,63 @@
+@model AnnouncementFormViewModel
+@{
+    ViewData["Title"] = Model.Id.HasValue ? "Duyuru düzenle" : "Yeni duyuru";
+}
+@* Tag Helper'larla yazılmış form (asp-for, asp-validation-for, asp-action). Görsel yüklemek için enctype multipart. *@
+<div class="card" style="max-width: 760px">
+    <div class="card-body">
+        <form asp-action="@(Model.Id.HasValue ? "Edit" : "Create")" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="field-validation-error"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Content" class="form-label"></label>
+                <textarea asp-for="Content" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Content" class="field-validation-error"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Image" class="form-label"></label>
+                <input asp-for="Image" type="file" accept=".jpg,.jpeg,.png,.webp" class="form-control" />
+                <div class="form-text">JPG, PNG ya da WEBP, en fazla 2 MB.</div>
+                @if (Model.ImagePath != null)
+                {
+                    <div class="d-flex align-items-center gap-3 mt-2">
+                        <img src="@Model.ImagePath" alt="Mevcut görsel" style="width: 120px; border-radius: 10px" />
+                        <div class="form-check">
+                            <input asp-for="RemoveImage" class="form-check-input" />
+                            <label asp-for="RemoveImage" class="form-check-label"></label>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-sm-4">
+                    <label asp-for="StartDate" class="form-label"></label>
+                    <input asp-for="StartDate" class="form-control" />
+                    <span asp-validation-for="StartDate" class="field-validation-error"></span>
+                </div>
+                <div class="col-sm-4">
+                    <label asp-for="EndDate" class="form-label"></label>
+                    <input asp-for="EndDate" class="form-control" />
+                    <span asp-validation-for="EndDate" class="field-validation-error"></span>
+                </div>
+                <div class="col-sm-4">
+                    <label asp-for="DisplayOrder" class="form-label"></label>
+                    <input asp-for="DisplayOrder" class="form-control" min="0" />
+                    <span asp-validation-for="DisplayOrder" class="field-validation-error"></span>
+                </div>
+            </div>
+            <div class="form-check form-switch mb-4">
+                <input asp-for="IsActive" class="form-check-input" role="switch" />
+                <label asp-for="IsActive" class="form-check-label"></label>
+            </div>
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Vazgeç</a>
+        </form>
+    </div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

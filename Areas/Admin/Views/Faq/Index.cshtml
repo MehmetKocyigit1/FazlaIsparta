@@ -1,0 +1,49 @@
+@model List<FaqListItemViewModel>
+@{
+    ViewData["Title"] = "Sıkça sorulan sorular";
+    var header = new FaqListItemViewModel();
+}
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <p class="mb-0 text-secondary small">Aktif sorular public sitedeki SSS sayfasında bu sırayla görünür.</p>
+        <a asp-action="Create" class="btn btn-rose btn-sm"><i class="bi bi-plus-lg"></i> Yeni soru</a>
+    </div>
+    <div class="card-body table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(m => header.DisplayOrder)</th>
+                    <th>@Html.DisplayNameFor(m => header.Question)</th>
+                    <th>@Html.DisplayNameFor(m => header.Answer)</th>
+                    <th>@Html.DisplayNameFor(m => header.IsActive)</th>
+                    <th class="text-end">İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var f in Model)
+                {
+                    <tr>
+                        <td>@f.DisplayOrder</td>
+                        <td class="fw-semibold">@f.Question</td>
+                        <td class="small text-secondary">@(f.Answer.Length > 90 ? f.Answer.Substring(0, 90) + "…" : f.Answer)</td>
+                        <td>@(f.IsActive ? Html.Raw("<span class=\"badge text-bg-success\">Aktif</span>") : Html.Raw("<span class=\"badge text-bg-secondary\">Pasif</span>"))</td>
+                        <td class="text-end text-nowrap">
+                            <a asp-action="Edit" asp-route-id="@f.Id" class="btn btn-sm btn-outline-secondary">Düzenle</a>
+                            <button class="btn btn-sm btn-outline-danger js-delete" data-id="@f.Id"><i class="bi bi-trash"></i></button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        $(document).on('click', '.js-delete', function () {
+            var $b = $(this);
+            fiConfirmPost({ url: '/Admin/Faq/Delete', data: { id: $b.data('id') }, danger: true,
+                title: 'Soruyu sil', text: 'Bu soru silinsin mi?', confirmText: 'Sil' },
+                function () { $b.closest('tr').fadeOut(); });
+        });
+    </script>
+}

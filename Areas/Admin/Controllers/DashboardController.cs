@@ -1,15 +1,17 @@
+using FazlaISPARTA.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FazlaISPARTA.Areas.Admin.Controllers
 {
-    // [Area] attribute'u bu controller'ın "Admin" area'sına ait olduğunu belirtir (ister #21).
-    // Aşama 3'te [Authorize(Roles = "Admin")] eklenecek.
-    [Area("Admin")]
-    public class DashboardController : Controller
+    public class DashboardController : AdminAreaController
     {
-        public IActionResult Index()
+        private readonly IDashboardService _dashboard;
+
+        public DashboardController(IDashboardService dashboard)
         {
-            return View();
+            _dashboard = dashboard;
         }
+
+        public async Task<IActionResult> Index() => View(await _dashboard.GetAdminDashboardAsync());
     }
 }

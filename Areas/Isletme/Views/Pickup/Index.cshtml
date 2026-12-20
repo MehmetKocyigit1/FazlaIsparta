@@ -1,0 +1,50 @@
+@{
+    ViewData["Title"] = "Teslim kodu doğrula";
+}
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="fi-verify">
+            <h2 class="h4">Müşterinin kodu</h2>
+            <p class="small">Müşteri "Rezervasyonlarım" sayfasındaki 6 haneli kodu size gösterir. Kod doğrulanınca rezervasyon "Teslim edildi" olur.</p>
+            <form id="verify-form" autocomplete="off">
+                <input id="code" name="code" class="form-control form-control-lg text-center font-monospace fs-2 mb-3"
+                       inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="______" aria-label="Teslim kodu" required />
+                <button type="submit" class="btn btn-rose btn-lg w-100"><i class="bi bi-check2-circle"></i> Doğrula ve teslim et</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-7">
+        <div class="card h-100">
+            <div class="card-header"><h2 class="card-title h5 mb-0">Bu oturumda teslim edilenler</h2></div>
+            <ul id="done-list" class="list-group list-group-flush">
+                <li class="list-group-item text-secondary js-empty">Henüz teslim yapılmadı.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        $('#code').on('input', function () { this.value = this.value.replace(/\D/g, '').slice(0, 6); });
+
+        $('#verify-form').on('submit', function (e) {
+            e.preventDefault();
+            var code = $('#code').val();
+            if (!/^\d{6}$/.test(code)) {
+                Swal.fire({ icon: 'warning', title: 'Kod eksik', text: 'Teslim kodu 6 haneli bir sayı olmalıdır.', confirmButtonText: 'Tamam' });
+                return;
+            }
+            $.post('/Isletme/Pickup/Verify', { code: code })
+                .done(function (res) {
+                    if (res.success) {
+                        Swal.fire({ icon: 'success', title: 'Teslim edildi', html: fiEsc(res.message) + '<br><strong>' + fiEsc(res.customer) + '</strong> · ' + fiEsc(res.package), confirmButtonText: 'Tamam' });
+                        $('#done-list .js-empty').remove();
+                        $('#done-list').prepend('<li class="list-group-item d-flex justify-content-between"><span><strong>' + fiEsc(res.customer) + '</strong> · ' + fiEsc(res.package) + '</span><span class="font-monospace">' + fiEsc(code) + '</span></li>');
+                        $('#code').val('').trigger('focus');
+                    } else {
+                        Swal.fire({ icon: 'error', title: 'Kod doğrulanamadı', text: res.message, confirmButtonText: 'Tamam' });
+                    }
+                })
+                .fail(fiAjaxError);
+        });
+    </script>
+}

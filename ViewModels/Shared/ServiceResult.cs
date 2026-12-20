@@ -1,0 +1,20 @@
+namespace FazlaISPARTA.ViewModels.Shared
+{
+    /// <summary>Servislerin "başarılı mı, değilse neden?" bilgisini controller'a iletmek için kullandığı basit sonuç tipi.</summary>
+    public class ServiceResult
+    {
+        public bool Success { get; init; }
+        public string Message { get; init; } = string.Empty;
+
+        public static ServiceResult Ok(string message = "") => new() { Success = true, Message = message };
+        public static ServiceResult Fail(string message) => new() { Success = false, Message = message };
+    }
+
+    public class ServiceResult<T> : ServiceResult
+    {
+        public T? Data { get; init; }
+
+        public static ServiceResult<T> Ok(T data, string message = "") => new() { Success = true, Data = data, Message = message };
+        public new static ServiceResult<T> Fail(string message) => new() { Success = false, Message = message };
+    }
+}

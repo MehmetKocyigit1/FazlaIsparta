@@ -1,13 +1,18 @@
+@model HomeViewModel
 @{
     ViewData["Title"] = "Ana sayfa";
+    var first = Model.Announcements.FirstOrDefault();
 }
 
 <section class="fi-hero">
     <div class="container">
         <div class="row g-5 align-items-center">
             <div class="col-lg-7">
-                @* Aşama 4: duyuru/banner metni Admin panelinden (Announcement) gelecek – ister #6 *@
-                <span class="fi-announce mb-3">Isparta'nın fazla gıda platformu</span>
+                @* Admin panelinden yönetilen ilk duyuru hero'da rozet olarak görünür (ister #6) *@
+                @if (first != null)
+                {
+                    <span class="fi-announce">@first.Title</span>
+                }
                 <h1 class="mt-3">Gün sonu lezzetleri<br />çöpe değil, sofrana.</h1>
                 <p class="lead mt-3 mb-4">
                     Isparta'daki fırın, pastane ve kafelerin gün sonunda kalan taze ürünlerini sürpriz paket olarak
@@ -15,42 +20,63 @@
                 </p>
                 <div class="d-flex flex-wrap gap-2">
                     <a class="btn btn-rose btn-lg" asp-controller="Packages" asp-action="Index">Bugünün paketlerini gör</a>
-                    <a class="btn btn-outline-cream btn-lg" asp-controller="Account" asp-action="Register">İşletmeni kaydet</a>
+                    @if (User.Identity?.IsAuthenticated != true)
+                    {
+                        <a class="btn btn-outline-cream btn-lg" asp-controller="Account" asp-action="Register" asp-route-type="Business">İşletmeni kaydet</a>
+                    }
                 </div>
             </div>
             <div class="col-lg-5">
-                @* Aşama 7: bu blok ImpactCounter ViewComponent'i ile değiştirilecek *@
-                <div class="row g-2">
-                    <div class="col-4"><div class="fi-stat cream"><div class="value">0</div><div class="label">kurtarılan paket</div></div></div>
-                    <div class="col-4"><div class="fi-stat rose"><div class="value">₺0</div><div class="label">toplam tasarruf</div></div></div>
-                    <div class="col-4"><div class="fi-stat lavender"><div class="value">0 kg</div><div class="label">tahmini kurtarılan gıda</div></div></div>
-                </div>
+                @* ViewComponent: sitenin toplam etkisi *@
+                @await Component.InvokeAsync("ImpactCounter")
             </div>
         </div>
     </div>
 </section>
 
 <div class="container pb-5">
-    @* Aşama 6: kategoriler CategoryMenu ViewComponent'inden (Admin'de yönetilen) gelecek *@
-    <div class="fi-filterbar d-flex flex-wrap gap-2 align-items-center">
-        <a class="fi-chip active" asp-controller="Packages" asp-action="Index">Tümü</a>
-        <a class="fi-chip" asp-controller="Packages" asp-action="Index">Fırın</a>
-        <a class="fi-chip" asp-controller="Packages" asp-action="Index">Pastane</a>
-        <a class="fi-chip" asp-controller="Packages" asp-action="Index">Kafe</a>
-        <a class="fi-chip" asp-controller="Packages" asp-action="Index">Restoran</a>
-        <a class="fi-chip" asp-controller="Packages" asp-action="Index">Tatlı</a>
+    <div class="fi-filterbar">
+        @* ViewComponent: admin'den yönetilen aktif kategoriler *@
+        @await Component.InvokeAsync("CategoryMenu")
     </div>
+
+    @if (Model.Announcements.Count > 0)
+    {
+        <section class="mt-4" aria-label="Duyurular">
+            <div class="row g-3">
+                @foreach (var a in Model.Announcements)
+                {
+                    <div class="col-md-6">
+                        <div class="fi-banner">
+                            @if (!string.IsNullOrEmpty(a.ImagePath))
+                            {
+                                <img src="@a.ImagePath" alt="" class="fi-banner-img" />
+                            }
+                            else
+                            {
+                                <i class="bi bi-megaphone fi-banner-icon" aria-hidden="true"></i>
+                            }
+                            <div>
+                                <h2 class="h5 mb-1">@a.Title</h2>
+                                <p class="mb-0">@a.Content</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </section>
+    }
+
+    @* Ekstra: kullanıcının favori işletmelerinin paketleri (sadece giriş yapmış kullanıcıya görünür) *@
+    @await Component.InvokeAsync("FavoriteDeals", new { count = 3 })
 
     <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mt-5 mb-3">
         <h2 class="fi-section-title">Bugünün paketleri</h2>
         <a class="fw-semibold" asp-controller="Packages" asp-action="Index">Tümünü gör</a>
     </div>
 
-    @* Aşama 7: TodaysDeals ViewComponent'i paket kartlarını burada listeleyecek *@
-    <div class="fi-empty">
-        <i class="bi bi-basket2 fs-1 d-block mb-2" aria-hidden="true"></i>
-        Şu anda aktif paket yok. Akşamüstü tekrar bak, işletmeler gün sonu paketlerini genelde bu saatlerde açıyor.
-    </div>
+    @* ViewComponent: bugünün aktif paketleri *@
+    @await Component.InvokeAsync("TodaysDeals", new { count = 6 })
 
     <h2 class="fi-section-title mt-5 mb-3">Nasıl çalışır?</h2>
     <div class="row g-3">

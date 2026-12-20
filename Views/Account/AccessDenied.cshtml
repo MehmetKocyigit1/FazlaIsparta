@@ -1,0 +1,20 @@
+@{
+    ViewData["Title"] = "Erişim engellendi";
+    var isBusiness = User.IsInRole(AppRoles.Business);
+}
+<div class="container py-5">
+    <div class="fi-panel text-center mx-auto" style="max-width: 560px">
+        <i class="bi bi-shield-lock fs-1" style="color: var(--fi-rose)" aria-hidden="true"></i>
+        <h1 class="h3 mt-2" style="color: var(--fi-navy)">Bu sayfaya erişim izniniz yok</h1>
+        @if (isBusiness)
+        {
+            <p class="text-secondary">İşletmeniz henüz yönetici tarafından onaylanmadığı için paket ilanı açamazsınız. Onaylandığında bu sayfayı kullanabileceksiniz.</p>
+            <a class="btn btn-primary" asp-area="Isletme" asp-controller="Dashboard" asp-action="Index">İşletme paneline dön</a>
+        }
+        else
+        {
+            <p class="text-secondary">Bu işlem için farklı bir hesap türüyle giriş yapmanız gerekiyor.</p>
+            <a class="btn btn-primary" asp-area="" asp-controller="Home" asp-action="Index">Ana sayfaya dön</a>
+        }
+    </div>
+</div>

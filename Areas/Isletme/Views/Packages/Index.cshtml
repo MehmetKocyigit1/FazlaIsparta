@@ -1,0 +1,61 @@
+@{
+    ViewData["Title"] = "Paketlerim";
+    var isApproved = ViewBag.IsApproved as bool? ?? false;
+}
+@if (!isApproved)
+{
+    <div class="alert alert-warning"><i class="bi bi-hourglass-split"></i> İşletmeniz admin onayı bekliyor. Onaylandıktan sonra paket ilanı açabilirsiniz.</div>
+}
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <h2 class="card-title h5 mb-0">Tüm paketler</h2>
+        @if (isApproved)
+        {
+            <a asp-action="Create" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg"></i> Yeni paket</a>
+        }
+    </div>
+    <div class="card-body">
+        <table id="packages" class="table table-hover align-middle w-100">
+            <thead><tr><th>Başlık</th><th>Kategori</th><th>Fiyat</th><th>Stok</th><th>Teslim zamanı</th><th>Durum</th><th>İşlem</th></tr></thead>
+        </table>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        var table = fiDataTable('#packages', '/Isletme/Packages/Data', [
+            { data: 'title', render: function (d) { return '<strong>' + fiEsc(d) + '</strong>'; } },
+            { data: 'category' },
+            { data: 'price', orderable: false },
+            { data: 'stock', orderable: false },
+            { data: 'pickup' },
+            { data: 'status', render: function (d, t, r) { return fiStatusBadge(d, r.statusText); } },
+            { data: 'id', orderable: false, className: 'text-end text-nowrap', render: function (d, t, r) {
+                var html = '';
+                if (r.canEdit) {
+                    html += '<a class="btn btn-sm btn-outline-secondary me-1" href="/Isletme/Packages/Edit/' + d + '" title="Düzenle"><i class="bi bi-pencil"></i></a>';
+                }
+                if (r.status === 'Active') {
+                    html += '<button class="btn btn-sm btn-outline-warning me-1 js-close" data-id="' + d + '" data-title="' + fiEsc(r.title) + '" title="Satışa kapat"><i class="bi bi-pause-circle"></i></button>';
+                }
+                if (r.canDelete) {
+                    html += '<button class="btn btn-sm btn-outline-danger js-delete" data-id="' + d + '" data-title="' + fiEsc(r.title) + '" title="Sil"><i class="bi bi-trash"></i></button>';
+                }
+                return html;
+            } }
+        ]);
+
+        $(document).on('click', '.js-close', function () {
+            var $b = $(this);
+            fiConfirmPost({ url: '/Isletme/Packages/Close', data: { id: $b.data('id') },
+                title: 'Satışa kapat', text: '"' + $b.data('title') + '" artık listelenmesin mi? Mevcut rezervasyonlar geçerli kalır.', confirmText: 'Kapat' },
+                function () { table.ajax.reload(null, false); });
+        });
+
+        $(document).on('click', '.js-delete', function () {
+            var $b = $(this);
+            fiConfirmPost({ url: '/Isletme/Packages/Delete', data: { id: $b.data('id') }, danger: true,
+                title: 'Paketi sil', text: '"' + $b.data('title') + '" kalıcı olarak silinsin mi?', confirmText: 'Sil' },
+                function () { table.ajax.reload(null, false); });
+        });
+    </script>
+}

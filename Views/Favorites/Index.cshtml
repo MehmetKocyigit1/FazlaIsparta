@@ -1,0 +1,24 @@
+@model List<BusinessCardViewModel>
+@{
+    ViewData["Title"] = "Favorilerim";
+}
+<div class="container py-4 pb-5">
+    <h1 class="fi-section-title mb-4">Favori işletmelerim</h1>
+    @if (Model.Count == 0)
+    {
+        <div class="fi-empty">
+            <i class="bi bi-heart fs-1 d-block mb-2" aria-hidden="true"></i>
+            Henüz favori işletmen yok. Bir işletmenin sayfasında "Favorilere ekle"ye bas; yeni paketlerini ana sayfada gör.
+            <div class="mt-3"><a class="btn btn-primary" asp-controller="Businesses" asp-action="Index">İşletmelere göz at</a></div>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var b in Model)
+            {
+                <div class="col-md-6 col-lg-4"><partial name="_BusinessCard" model="b" /></div>
+            }
+        </div>
+    }
+</div>

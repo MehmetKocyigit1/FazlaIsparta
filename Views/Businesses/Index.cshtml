@@ -1,0 +1,34 @@
+@model List<BusinessCardViewModel>
+@{
+    ViewData["Title"] = "İşletmeler";
+    var district = ViewBag.District as string;
+}
+<div class="container py-4 pb-5">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <h1 class="fi-section-title">İşletmeler</h1>
+        <form method="get" class="d-flex gap-2">
+            <label for="district" class="visually-hidden">İlçe</label>
+            <select id="district" name="district" class="form-select" onchange="this.form.submit()">
+                <option value="">Tüm ilçeler</option>
+                @foreach (var d in (string[])ViewBag.Districts)
+                {
+                    <option value="@d" selected="@(d == district)">@d</option>
+                }
+            </select>
+            <noscript><button class="btn btn-primary">Filtrele</button></noscript>
+        </form>
+    </div>
+    @if (Model.Count == 0)
+    {
+        <div class="fi-empty">Bu ilçede henüz işletme yok.</div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var b in Model)
+            {
+                <div class="col-md-6 col-lg-4"><partial name="_BusinessCard" model="b" /></div>
+            }
+        </div>
+    }
+</div>

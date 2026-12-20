@@ -1,25 +1,66 @@
+@model BusinessDashboardViewModel
 @{
     ViewData["Title"] = "Dashboard";
 }
-@* Aşama 5: sayılar işletmenin kendi verilerinden gelecek *@
+@if (!Model.IsApproved)
+{
+    <div class="alert alert-warning d-flex gap-2 align-items-start">
+        <i class="bi bi-hourglass-split fs-5"></i>
+        <div>
+            <strong>İşletmeniz admin onayı bekliyor.</strong>
+            Onaylanana kadar paket ilanı açamazsınız ve işletmeniz sitede görünmez. Bu sürede
+            <a asp-controller="Profile" asp-action="Index">işletme profilinizi</a> ve açılış saatlerinizi doldurabilirsiniz.
+        </div>
+    </div>
+}
+<p class="text-secondary">Hoş geldiniz, <strong>@Model.BusinessName</strong>.</p>
 <div class="row g-3">
-    <div class="col-sm-6 col-xl-3"><div class="fi-kpi"><span class="label">Bugünkü paketler</span><span class="value">0</span></div></div>
-    <div class="col-sm-6 col-xl-3"><div class="fi-kpi"><span class="label">Bekleyen teslim</span><span class="value text-rose">0</span></div></div>
-    <div class="col-sm-6 col-xl-3"><div class="fi-kpi"><span class="label">Kurtarılan paket</span><span class="value">0</span></div></div>
-    <div class="col-sm-6 col-xl-3"><div class="fi-kpi"><span class="label">Ortalama puan</span><span class="value text-lavender">–</span></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="fi-kpi"><span class="label">Bugünkü paketler</span><span class="value">@Model.TodaysPackageCount</span></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="fi-kpi"><span class="label">Bekleyen teslim</span><span class="value text-rose">@Model.PendingPickupCount</span></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="fi-kpi"><span class="label">Kurtarılan paket</span><span class="value">@Model.CompletedCount</span></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="fi-kpi"><span class="label">Ortalama puan (@Model.ReviewCount yorum)</span><span class="value text-lavender">@(Model.AverageRating.HasValue ? Model.AverageRating.Value.ToString("0.0") : "–")</span></div></div>
 </div>
 <div class="row g-3 mt-1">
     <div class="col-lg-4">
         <div class="fi-verify">
             <h2 class="h5">Teslim kodu doğrula</h2>
             <p class="small mb-2">Müşterinin söylediği 6 haneli kodu girin.</p>
-            <a class="btn btn-rose w-100" asp-area="Isletme" asp-controller="Pickup" asp-action="Index">Doğrulama ekranına git</a>
+            <a class="btn btn-rose w-100" asp-controller="Pickup" asp-action="Index">Doğrulama ekranına git</a>
+            @if (Model.IsApproved)
+            {
+                <a class="btn btn-outline-light w-100 mt-2" asp-controller="Packages" asp-action="Create"><i class="bi bi-plus-lg"></i> Yeni paket aç</a>
+            }
         </div>
     </div>
     <div class="col-lg-8">
         <div class="card h-100">
             <div class="card-header"><h2 class="card-title h5 mb-0">Bugünkü rezervasyonlar</h2></div>
-            <div class="card-body text-secondary">Bugün için rezervasyon yok.</div>
+            <div class="card-body">
+                @if (Model.TodaysReservations.Count == 0)
+                {
+                    <p class="text-secondary mb-0">Bugün için rezervasyon yok.</p>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                            <thead><tr><th>Kod</th><th>Müşteri</th><th>Paket</th><th>Teslim</th><th>Durum</th></tr></thead>
+                            <tbody>
+                                @foreach (var r in Model.TodaysReservations)
+                                {
+                                    <tr>
+                                        <td class="fw-bold font-monospace">@r.PickupCode</td>
+                                        <td>@r.Customer</td>
+                                        <td>@r.Package</td>
+                                        <td class="small">@r.Pickup</td>
+                                        <td>@Html.StatusBadge(Enum.Parse<ReservationStatus>(r.Status))</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
         </div>
     </div>
 </div>

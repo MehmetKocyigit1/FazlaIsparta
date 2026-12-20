@@ -1,0 +1,31 @@
+@{
+    ViewData["Title"] = "Kullanıcılar";
+}
+<div class="card">
+    <div class="card-body">
+        <table id="users" class="table table-hover align-middle w-100">
+            <thead><tr><th>Ad soyad</th><th>E-posta</th><th>Rol</th><th>Gelmedi</th><th>Yasak</th><th>Kayıt</th><th>İşlem</th></tr></thead>
+        </table>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        var table = fiDataTable('#users', '/Admin/Users/Data', [
+            { data: 'fullName', render: function (d) { return '<strong>' + fiEsc(d) + '</strong>'; } },
+            { data: 'email' },
+            { data: 'role' },
+            { data: 'noShowCount' },
+            { data: 'bannedUntil', render: function (d, t, r) { return r.isBanned ? '<span class="badge text-bg-danger">' + fiEsc(d) + ' tarihine kadar</span>' : '<span class="text-secondary">–</span>'; } },
+            { data: 'createdAt' },
+            { data: 'id', orderable: false, className: 'text-end', render: function (d, t, r) {
+                return r.isBanned ? '<button class="btn btn-sm btn-outline-primary js-unban" data-id="' + fiEsc(d) + '" data-name="' + fiEsc(r.fullName) + '">Yasağı kaldır</button>' : '';
+            } }
+        ]);
+        $(document).on('click', '.js-unban', function () {
+            var $b = $(this);
+            fiConfirmPost({ url: '/Admin/Users/Unban', data: { id: $b.data('id') }, icon: 'question',
+                title: 'Yasağı kaldır', text: $b.data('name') + ' tekrar rezervasyon yapabilsin mi?', confirmText: 'Kaldır' },
+                function () { table.ajax.reload(null, false); });
+        });
+    </script>
+}

@@ -1,15 +1,20 @@
+using FazlaISPARTA.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FazlaISPARTA.Areas.Isletme.Controllers
 {
-    // [Area] attribute'u bu controller'ın "Isletme" area'sına ait olduğunu belirtir (ister #21).
-    // Aşama 3'te [Authorize(Roles = "Business")] ve ApprovedBusiness policy eklenecek.
-    [Area("Isletme")]
-    public class DashboardController : Controller
+    public class DashboardController : BusinessAreaController
     {
-        public IActionResult Index()
+        private readonly IDashboardService _dashboard;
+
+        public DashboardController(IDashboardService dashboard)
         {
-            return View();
+            _dashboard = dashboard;
+        }
+
+        public async Task<IActionResult> Index()
+        {
+            return View(await _dashboard.GetBusinessDashboardAsync(BusinessId));
         }
     }
 }

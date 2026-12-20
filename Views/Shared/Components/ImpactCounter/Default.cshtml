@@ -1,0 +1,7 @@
+@model ImpactStatsViewModel
+<div class="row g-2">
+    <div class="col-4"><div class="fi-stat cream"><div class="value">@Model.CompletedPackages.ToString("N0", new System.Globalization.CultureInfo("tr-TR"))</div><div class="label">kurtarılan paket</div></div></div>
+    <div class="col-4"><div class="fi-stat rose"><div class="value">@HtmlHelperExtensions.FormatPrice(Math.Round(Model.TotalSavings))</div><div class="label">toplam tasarruf</div></div></div>
+    <div class="col-4"><div class="fi-stat lavender"><div class="value">@Model.EstimatedKg.ToString("0.#", new System.Globalization.CultureInfo("tr-TR")) kg</div><div class="label">tahmini kurtarılan gıda</div></div></div>
+</div>
+<p class="note mt-2 mb-0">Tahmini gıda miktarı paket başına 0,8 kg kabul edilerek hesaplanır.</p>

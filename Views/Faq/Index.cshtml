@@ -1,0 +1,29 @@
+@model List<FaqViewModel>
+@{
+    ViewData["Title"] = "Sıkça sorulan sorular";
+}
+<div class="container py-5" style="max-width: 860px">
+    <h1 class="fi-section-title mb-4">Sıkça sorulan sorular</h1>
+    @if (Model.Count == 0)
+    {
+        <div class="fi-empty">Henüz soru eklenmemiş.</div>
+    }
+    else
+    {
+        <div class="accordion fi-accordion" id="faq">
+            @foreach (var item in Model)
+            {
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-@item.Id" aria-expanded="false" aria-controls="faq-@item.Id">
+                            @item.Question
+                        </button>
+                    </h2>
+                    <div id="faq-@item.Id" class="accordion-collapse collapse" data-bs-parent="#faq">
+                        <div class="accordion-body">@item.Answer</div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

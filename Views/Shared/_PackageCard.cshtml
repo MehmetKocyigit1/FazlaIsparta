@@ -1,0 +1,41 @@
+@model PackageCardViewModel
+@* Paket kartı: liste, ana sayfa ve işletme detayında ortak kullanılır. *@
+<article class="fi-card">
+    <a asp-area="" asp-controller="Packages" asp-action="Details" asp-route-id="@Model.Id" class="text-decoration-none text-reset d-flex flex-column h-100">
+        <div class="fi-card-cover fi-tint-@(Model.Id % 6)">
+            @* Custom Tag Helper: kalan adede göre "Tükendi" / "Son 2 paket!" / "5 paket" *@
+            <stock-badge remaining="@Model.RemainingQuantity" class="badge-stock"></stock-badge>
+            <span class="badge-off">%@Model.DiscountPercent indirim</span>
+            <i class="bi @Model.CategoryIcon fi-card-icon" aria-hidden="true"></i>
+            <div class="fi-card-logo">
+                @if (!string.IsNullOrEmpty(Model.BusinessLogoPath))
+                {
+                    <img src="@Model.BusinessLogoPath" alt="" />
+                }
+                else
+                {
+                    @Model.BusinessInitial
+                }
+            </div>
+        </div>
+        <div class="fi-card-body">
+            <div class="fi-card-meta">
+                @Model.BusinessName · @Model.District
+                @if (Model.AverageRating.HasValue)
+                {
+                    <span> · <i class="bi bi-star-fill text-warning" aria-hidden="true"></i> @Model.AverageRating.Value.ToString("0.0")</span>
+                }
+            </div>
+            <h3 class="fi-card-title">@Model.Title</h3>
+            <div class="fi-card-time">
+                <i class="bi bi-clock" style="color: var(--fi-lavender)" aria-hidden="true"></i>
+                <span>@Model.PickupText</span>
+            </div>
+            <div class="d-flex align-items-end justify-content-between mt-auto pt-2">
+                @* Custom Html Helper: üstü çizili eski fiyat + yeni fiyat *@
+                @Html.PriceTag(Model.OriginalPrice, Model.DiscountedPrice, showBadge: false)
+                <span class="btn btn-primary btn-sm px-3">İncele</span>
+            </div>
+        </div>
+    </a>
+</article>

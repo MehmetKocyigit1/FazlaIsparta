@@ -1,0 +1,26 @@
+@{
+    ViewData["Title"] = "Rezervasyonlar";
+}
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <h2 class="card-title h5 mb-0">Paketlerinize yapılan rezervasyonlar</h2>
+        <a asp-controller="Pickup" asp-action="Index" class="btn btn-rose btn-sm"><i class="bi bi-qr-code-scan"></i> Teslim kodu doğrula</a>
+    </div>
+    <div class="card-body">
+        <table id="reservations" class="table table-hover align-middle w-100">
+            <thead><tr><th>Kod</th><th>Müşteri</th><th>Paket</th><th>Teslim zamanı</th><th>Rezervasyon</th><th>Durum</th></tr></thead>
+        </table>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        fiDataTable('#reservations', '/Isletme/Reservations/Data', [
+            { data: 'pickupCode', render: function (d) { return '<span class="fw-bold font-monospace">' + fiEsc(d) + '</span>'; } },
+            { data: 'customer' },
+            { data: 'package' },
+            { data: 'pickup' },
+            { data: 'createdAt' },
+            { data: 'status', render: function (d, t, r) { return fiStatusBadge(d, r.statusText); } }
+        ]);
+    </script>
+}

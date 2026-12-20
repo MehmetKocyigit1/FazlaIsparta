@@ -1,0 +1,53 @@
+@{
+    ViewData["Title"] = "İşletmeler";
+    var status = ViewBag.Status as string;
+}
+<div class="card">
+    <div class="card-header d-flex flex-wrap gap-2 align-items-center">
+        <div class="btn-group btn-group-sm" role="group" aria-label="Duruma göre filtrele">
+            <a asp-action="Index" class="btn @(string.IsNullOrEmpty(status) ? "btn-primary" : "btn-outline-secondary")">Tümü</a>
+            <a asp-action="Index" asp-route-status="pending" class="btn @(status == "pending" ? "btn-primary" : "btn-outline-secondary")">Onay bekleyen</a>
+            <a asp-action="Index" asp-route-status="approved" class="btn @(status == "approved" ? "btn-primary" : "btn-outline-secondary")">Onaylı</a>
+        </div>
+    </div>
+    <div class="card-body">
+        <table id="businesses" class="table table-hover align-middle w-100">
+            <thead>
+                <tr><th>İşletme</th><th>Sahibi</th><th>İlçe</th><th>Telefon</th><th>Paket</th><th>Kayıt</th><th>Durum</th><th>İşlem</th></tr>
+            </thead>
+        </table>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        // jQuery DataTables – serverSide: true (sayfalama, arama, sıralama sunucuda)
+        var table = fiDataTable('#businesses', '/Admin/Businesses/Data?status=@(status ?? "")', [
+            { data: 'name', render: function (d, t, r) { return '<strong>' + fiEsc(d) + '</strong>'; } },
+            { data: 'owner', render: function (d, t, r) { return fiEsc(d) + '<br><small class="text-secondary">' + fiEsc(r.email) + '</small>'; } },
+            { data: 'district' },
+            { data: 'phone', orderable: false },
+            { data: 'packageCount', orderable: false },
+            { data: 'createdAt' },
+            { data: 'isApproved', render: function (d) { return d ? '<span class="badge text-bg-success">Onaylı</span>' : '<span class="badge text-bg-warning">Onay bekliyor</span>'; } },
+            { data: 'id', orderable: false, className: 'text-end', render: function (d, t, r) {
+                return r.isApproved
+                    ? '<button class="btn btn-sm btn-outline-danger js-reject" data-id="' + d + '" data-name="' + fiEsc(r.name) + '"><i class="bi bi-x-lg"></i> Onayı kaldır</button>'
+                    : '<button class="btn btn-sm btn-primary js-approve" data-id="' + d + '" data-name="' + fiEsc(r.name) + '"><i class="bi bi-check-lg"></i> Onayla</button> ' +
+                      '<button class="btn btn-sm btn-outline-danger js-reject" data-id="' + d + '" data-name="' + fiEsc(r.name) + '">Reddet</button>';
+            } }
+        ]);
+
+        $(document).on('click', '.js-approve', function () {
+            var $b = $(this);
+            fiConfirmPost({ url: '/Admin/Businesses/Approve', data: { id: $b.data('id') }, icon: 'question',
+                title: 'İşletmeyi onayla', text: $b.data('name') + ' onaylansın mı? Onaydan sonra public sitede görünür ve ilan açabilir.', confirmText: 'Onayla' },
+                function () { table.ajax.reload(null, false); });
+        });
+        $(document).on('click', '.js-reject', function () {
+            var $b = $(this);
+            fiConfirmPost({ url: '/Admin/Businesses/Reject', data: { id: $b.data('id') }, danger: true,
+                title: 'Onayı kaldır / reddet', text: $b.data('name') + ' public sitede görünmeyecek ve satıştaki paketleri kapatılacak.', confirmText: 'Evet' },
+                function () { table.ajax.reload(null, false); });
+        });
+    </script>
+}

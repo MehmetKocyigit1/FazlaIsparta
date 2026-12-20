@@ -1,0 +1,89 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Kayıt ol";
+    var isBusiness = Model.AccountType == AccountType.Business;
+}
+<div class="container py-5">
+    <div class="fi-panel mx-auto" style="max-width: 620px">
+        <h1 class="h3 mb-1" style="color: var(--fi-navy)">Kayıt ol</h1>
+        <p class="text-secondary">Zaten hesabın var mı? <a asp-action="Login">Giriş yap</a></p>
+
+        <form asp-action="Register" method="post" novalidate>
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" role="alert"></div>
+
+            <fieldset class="mb-3">
+                <legend class="form-label fs-6">Hesap türü</legend>
+                <div class="fi-segment" role="radiogroup">
+                    <input type="radio" class="btn-check" asp-for="AccountType" value="@AccountType.User" id="type-user" />
+                    <label class="btn btn-outline-primary" for="type-user"><i class="bi bi-person" aria-hidden="true"></i> Kullanıcı (öğrenci)</label>
+                    <input type="radio" class="btn-check" asp-for="AccountType" value="@AccountType.Business" id="type-business" />
+                    <label class="btn btn-outline-primary" for="type-business"><i class="bi bi-shop" aria-hidden="true"></i> İşletme</label>
+                </div>
+            </fieldset>
+
+            <div class="row g-3">
+                <div class="col-12">
+                    <label asp-for="FullName" class="form-label"></label>
+                    <input asp-for="FullName" class="form-control" autocomplete="name" />
+                    <span asp-validation-for="FullName" class="field-validation-error"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" autocomplete="email" />
+                    <span asp-validation-for="Email" class="field-validation-error"></span>
+                </div>
+                <div class="col-sm-6">
+                    <label asp-for="Password" class="form-label"></label>
+                    <input asp-for="Password" class="form-control" autocomplete="new-password" />
+                    <div class="form-text">En az 6 karakter, bir küçük harf ve bir rakam.</div>
+                    <span asp-validation-for="Password" class="field-validation-error"></span>
+                </div>
+                <div class="col-sm-6">
+                    <label asp-for="ConfirmPassword" class="form-label"></label>
+                    <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="ConfirmPassword" class="field-validation-error"></span>
+                </div>
+            </div>
+
+            <div id="business-fields" class="mt-4 @(isBusiness ? "" : "d-none")">
+                <h2 class="h5" style="color: var(--fi-navy)">İşletme bilgileri</h2>
+                <p class="small text-secondary">İşletmeniz yönetici onayından sonra sitede görünür ve paket ilanı açabilir.</p>
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label asp-for="BusinessName" class="form-label"></label>
+                        <input asp-for="BusinessName" class="form-control" />
+                        <span asp-validation-for="BusinessName" class="field-validation-error"></span>
+                    </div>
+                    <div class="col-sm-6">
+                        <label asp-for="District" class="form-label"></label>
+                        <select asp-for="District" asp-items="Model.Districts" class="form-select">
+                            <option value="">Seçin</option>
+                        </select>
+                        <span asp-validation-for="District" class="field-validation-error"></span>
+                    </div>
+                    <div class="col-sm-6">
+                        <label asp-for="Phone" class="form-label"></label>
+                        <input asp-for="Phone" class="form-control" placeholder="0246 ..." />
+                        <span asp-validation-for="Phone" class="field-validation-error"></span>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="Address" class="form-label"></label>
+                        <input asp-for="Address" class="form-control" />
+                        <span asp-validation-for="Address" class="field-validation-error"></span>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 mt-4">Kayıt ol</button>
+        </form>
+    </div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Hesap türüne göre işletme alanlarını göster/gizle
+        $('input[name="AccountType"]').on('change', function () {
+            $('#business-fields').toggleClass('d-none', this.value !== 'Business');
+        });
+    </script>
+}

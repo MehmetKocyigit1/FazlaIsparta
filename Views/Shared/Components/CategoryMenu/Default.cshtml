@@ -1,0 +1,15 @@
+@model List<CategoryMenuItemViewModel>
+@{
+    var selected = ViewBag.Selected as string;
+}
+<nav class="d-flex flex-wrap gap-2" aria-label="Kategoriler">
+    <a class="fi-chip @(string.IsNullOrEmpty(selected) ? "active" : "")" asp-area="" asp-controller="Packages" asp-action="Index">
+        <i class="bi bi-grid" aria-hidden="true"></i> Tümü
+    </a>
+    @foreach (var c in Model)
+    {
+        <a class="fi-chip @(c.IsSelected ? "active" : "")" asp-area="" asp-controller="Packages" asp-action="Index" asp-route-category="@c.Slug">
+            <i class="bi @c.IconClass" aria-hidden="true"></i> @c.Name
+        </a>
+    }
+</nav>

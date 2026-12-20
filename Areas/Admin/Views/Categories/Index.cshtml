@@ -1,0 +1,54 @@
+@model List<CategoryListItemViewModel>
+@{
+    ViewData["Title"] = "Kategoriler";
+    var header = new CategoryListItemViewModel();
+}
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <p class="mb-0 text-secondary small">Aktif kategoriler public sitedeki filtre menüsünde görünür.</p>
+        <a asp-action="Create" class="btn btn-rose btn-sm"><i class="bi bi-plus-lg"></i> Yeni kategori</a>
+    </div>
+    <div class="card-body table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    @* Html Helper: Html.DisplayNameFor – sütun başlıkları ViewModel'deki [Display] adlarından gelir *@
+                    <th>@Html.DisplayNameFor(m => header.IconClass)</th>
+                    <th>@Html.DisplayNameFor(m => header.Name)</th>
+                    <th>@Html.DisplayNameFor(m => header.Slug)</th>
+                    <th>@Html.DisplayNameFor(m => header.DisplayOrder)</th>
+                    <th>@Html.DisplayNameFor(m => header.PackageCount)</th>
+                    <th>@Html.DisplayNameFor(m => header.IsActive)</th>
+                    <th class="text-end">İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model)
+                {
+                    <tr>
+                        <td><i class="bi @c.IconClass fs-4" aria-hidden="true"></i></td>
+                        <td class="fw-semibold">@Html.DisplayFor(m => c.Name)</td>
+                        <td><code>@c.Slug</code></td>
+                        <td>@c.DisplayOrder</td>
+                        <td>@c.PackageCount</td>
+                        <td>@(c.IsActive ? Html.Raw("<span class=\"badge text-bg-success\">Aktif</span>") : Html.Raw("<span class=\"badge text-bg-secondary\">Pasif</span>"))</td>
+                        <td class="text-end text-nowrap">
+                            @Html.ActionLink("Düzenle", "Edit", new { id = c.Id }, new { @class = "btn btn-sm btn-outline-secondary" })
+                            <button class="btn btn-sm btn-outline-danger js-delete" data-id="@c.Id" data-name="@c.Name"><i class="bi bi-trash"></i></button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        $(document).on('click', '.js-delete', function () {
+            var $b = $(this);
+            fiConfirmPost({ url: '/Admin/Categories/Delete', data: { id: $b.data('id') }, danger: true,
+                title: 'Kategoriyi sil', text: '"' + $b.data('name') + '" silinsin mi?', confirmText: 'Sil' },
+                function () { $b.closest('tr').fadeOut(); });
+        });
+    </script>
+}

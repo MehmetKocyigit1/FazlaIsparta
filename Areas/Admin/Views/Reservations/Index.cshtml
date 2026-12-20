@@ -1,0 +1,23 @@
+@{
+    ViewData["Title"] = "Tüm rezervasyonlar";
+}
+<div class="card">
+    <div class="card-body">
+        <table id="reservations" class="table table-hover align-middle w-100">
+            <thead><tr><th>Kod</th><th>Müşteri</th><th>İşletme</th><th>Paket</th><th>Teslim</th><th>Oluşturma</th><th>Durum</th></tr></thead>
+        </table>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        fiDataTable('#reservations', '/Admin/Reservations/Data', [
+            { data: 'pickupCode', render: function (d) { return '<code class="fs-6">' + fiEsc(d) + '</code>'; } },
+            { data: 'customer' },
+            { data: 'business' },
+            { data: 'package' },
+            { data: 'pickup' },
+            { data: 'createdAt' },
+            { data: 'status', render: function (d, t, r) { return fiStatusBadge(d, r.statusText); } }
+        ]);
+    </script>
+}

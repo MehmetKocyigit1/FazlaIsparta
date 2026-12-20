@@ -55,6 +55,7 @@ h1, h2, .h1, .h2, .h3, .fi-display { font-family: 'Bricolage Grotesque', system-
 .form-control, .form-select { border-radius: 10px; }
 .form-control:focus, .form-select:focus { border-color: var(--fi-navy); box-shadow: 0 0 0 .2rem rgba(20,40,75,.15); }
 .field-validation-error, .validation-summary-errors { color: var(--fi-rose-dark); font-size: .875rem; }
+.validation-summary-valid { display: none; }
 .input-validation-error { border-color: var(--fi-rose) !important; }
 
 /* DataTables */
@@ -63,3 +64,4 @@ table.dataTable thead th { color: #55625C; font-weight: 600; }
 
 /* SweetAlert2 */
 .swal2-confirm.swal2-styled { background-color: var(--fi-navy) !important; border-radius: 12px !important; }
+.card-header.d-flex::after { display: none; } /* AdminLTE clearfix, flex hizalamayı bozmasın */

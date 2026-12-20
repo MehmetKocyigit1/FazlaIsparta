@@ -1,0 +1,38 @@
+@model UserImpactViewModel
+@{
+    ViewData["Title"] = "Etkim ve rozetlerim";
+    var tr = new System.Globalization.CultureInfo("tr-TR");
+}
+<div class="container py-4 pb-5">
+    <h1 class="fi-section-title mb-1">@Model.FullName.Split(' ')[0], senin etkin</h1>
+    <p class="text-secondary mb-4">Teslim aldığın her paket israfı azaltıyor. İşte senin katkın:</p>
+
+    <div class="row g-3 mb-5">
+        <div class="col-md-4"><div class="fi-stat cream border"><div class="value">@Model.Stats.CompletedPackages</div><div class="label">kurtardığın paket</div></div></div>
+        <div class="col-md-4"><div class="fi-stat rose"><div class="value">@HtmlHelperExtensions.FormatPrice(Math.Round(Model.Stats.TotalSavings))</div><div class="label">toplam tasarrufun</div></div></div>
+        <div class="col-md-4"><div class="fi-stat lavender"><div class="value">@Model.Stats.EstimatedKg.ToString("0.#", tr) kg</div><div class="label">tahmini kurtardığın gıda</div></div></div>
+    </div>
+
+    <h2 class="h4 mb-3" style="color: var(--fi-navy)">Rozetlerim</h2>
+    <div class="row g-3">
+        @foreach (var badge in Model.Badges)
+        {
+            <div class="col-sm-6 col-lg-4">
+                <div class="fi-badge @(badge.Earned ? "is-earned" : "")">
+                    <div class="fi-badge-icon"><i class="bi @badge.IconClass" aria-hidden="true"></i></div>
+                    <div class="flex-grow-1">
+                        <div class="d-flex justify-content-between align-items-center gap-2">
+                            <strong>@badge.Name</strong>
+                            @if (badge.Earned) { <span class="badge text-bg-success">Kazanıldı</span> }
+                        </div>
+                        <div class="small text-secondary mb-2">@badge.Description</div>
+                        <div class="progress" role="progressbar" aria-label="@badge.Name ilerlemesi" aria-valuenow="@badge.Progress" aria-valuemin="0" aria-valuemax="100" style="height: 8px">
+                            <div class="progress-bar" style="width: @badge.Progress%"></div>
+                        </div>
+                        <div class="small mt-1">@badge.ProgressText</div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
