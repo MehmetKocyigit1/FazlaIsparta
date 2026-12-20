@@ -1,0 +1,25 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+@* Aşama 5: sayılar işletmenin kendi verilerinden gelecek *@
+<div class="row g-3">
+    <div class="col-sm-6 col-xl-3"><div class="fi-kpi"><span class="label">Bugünkü paketler</span><span class="value">0</span></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="fi-kpi"><span class="label">Bekleyen teslim</span><span class="value text-rose">0</span></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="fi-kpi"><span class="label">Kurtarılan paket</span><span class="value">0</span></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="fi-kpi"><span class="label">Ortalama puan</span><span class="value text-lavender">–</span></div></div>
+</div>
+<div class="row g-3 mt-1">
+    <div class="col-lg-4">
+        <div class="fi-verify">
+            <h2 class="h5">Teslim kodu doğrula</h2>
+            <p class="small mb-2">Müşterinin söylediği 6 haneli kodu girin.</p>
+            <a class="btn btn-rose w-100" asp-area="Isletme" asp-controller="Pickup" asp-action="Index">Doğrulama ekranına git</a>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="card h-100">
+            <div class="card-header"><h2 class="card-title h5 mb-0">Bugünkü rezervasyonlar</h2></div>
+            <div class="card-body text-secondary">Bugün için rezervasyon yok.</div>
+        </div>
+    </div>
+</div>

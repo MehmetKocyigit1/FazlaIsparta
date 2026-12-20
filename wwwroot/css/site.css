@@ -1,0 +1,143 @@
+/* =========================================================
+   Fazla Isparta – public site teması
+   Renkler tek yerde (CSS değişkenleri). Değiştirmek için sadece :root'u düzenleyin.
+   ========================================================= */
+:root {
+    --fi-navy: #14284B;        /* ana renk: koyu lacivert */
+    --fi-navy-dark: #0B1A33;
+    --fi-navy-soft: #D5DEEE;
+    --fi-cream: #FBF6EE;       /* zemin */
+    --fi-rose: #C2335C;        /* Isparta gülü: indirim, vurgu */
+    --fi-rose-dark: #A1264B;
+    --fi-rose-soft: #F4B6C7;
+    --fi-lavender: #6E5BA8;    /* ikincil: teslim saati, puan */
+    --fi-lavender-soft: #DCD4F0;
+    --fi-ink: #1C2421;         /* metin */
+    --fi-muted: #55625C;
+    --fi-border: #E6E2DA;
+    --fi-radius: 20px;
+    --fi-font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --fi-font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    /* Bootstrap değişkenlerini temaya bağla */
+    --bs-body-font-family: var(--fi-font-body);
+    --bs-body-color: var(--fi-ink);
+    --bs-body-bg: var(--fi-cream);
+    --bs-link-color: var(--fi-navy);
+    --bs-link-color-rgb: 20, 40, 75;
+    --bs-link-hover-color: var(--fi-navy-dark);
+    --bs-link-hover-color-rgb: 11, 26, 51;
+    --bs-primary: var(--fi-navy);
+    --bs-primary-rgb: 20, 40, 75;
+    --bs-border-radius: 12px;
+    --bs-border-radius-lg: 16px;
+}
+
+html { position: relative; min-height: 100%; font-size: 15px; }
+@media (min-width: 768px) { html { font-size: 16px; } }
+
+body { display: flex; flex-direction: column; min-height: 100vh; }
+main.fi-main { flex: 1 0 auto; }
+
+h1, h2, h3, .fi-display { font-family: var(--fi-font-display); letter-spacing: -0.02em; }
+
+:focus-visible { outline: 3px solid var(--fi-rose); outline-offset: 2px; }
+
+/* ---------- Butonlar ---------- */
+.btn { font-weight: 600; border-radius: 14px; padding: .7rem 1.3rem; }
+.btn-sm { border-radius: 10px; padding: .4rem .8rem; }
+.btn-primary {
+    --bs-btn-bg: var(--fi-navy); --bs-btn-border-color: var(--fi-navy);
+    --bs-btn-hover-bg: var(--fi-navy-dark); --bs-btn-hover-border-color: var(--fi-navy-dark);
+    --bs-btn-active-bg: var(--fi-navy-dark); --bs-btn-active-border-color: var(--fi-navy-dark);
+    --bs-btn-disabled-bg: var(--fi-navy); --bs-btn-disabled-border-color: var(--fi-navy);
+}
+.btn-rose {
+    --bs-btn-color: #fff; --bs-btn-bg: var(--fi-rose); --bs-btn-border-color: var(--fi-rose);
+    --bs-btn-hover-color: #fff; --bs-btn-hover-bg: var(--fi-rose-dark); --bs-btn-hover-border-color: var(--fi-rose-dark);
+    --bs-btn-active-color: #fff; --bs-btn-active-bg: var(--fi-rose-dark); --bs-btn-active-border-color: var(--fi-rose-dark);
+    --bs-btn-disabled-bg: var(--fi-rose); --bs-btn-disabled-border-color: var(--fi-rose);
+}
+.btn-outline-cream { --bs-btn-color: var(--fi-cream); --bs-btn-border-color: var(--fi-cream); --bs-btn-hover-bg: var(--fi-cream); --bs-btn-hover-color: var(--fi-navy); border-width: 2px; }
+
+/* ---------- Üst menü ---------- */
+.fi-navbar { background: var(--fi-navy); }
+.fi-navbar .navbar-brand { font-family: var(--fi-font-display); font-weight: 800; font-size: 1.4rem; color: var(--fi-cream); letter-spacing: -0.03em; display: flex; align-items: center; gap: .5rem; }
+.fi-navbar .navbar-brand .brand-text span { color: var(--fi-rose-soft); }
+.fi-navbar .nav-link { color: var(--fi-cream); font-weight: 500; }
+.fi-navbar .nav-link:hover, .fi-navbar .nav-link.active { color: var(--fi-rose-soft); }
+.fi-navbar .navbar-toggler { border-color: rgba(251,246,238,.4); }
+.fi-navbar .navbar-toggler-icon { filter: invert(1); }
+.fi-pill { display: inline-flex; align-items: center; gap: .4rem; background: rgba(251,246,238,.12); color: var(--fi-cream); border-radius: 999px; padding: .5rem .9rem; font-size: .875rem; text-decoration: none; }
+.fi-pill:hover { color: var(--fi-cream); background: rgba(251,246,238,.2); }
+.btn-login { background: var(--fi-cream); color: var(--fi-navy); border-radius: 999px; padding: .55rem 1.2rem; }
+.btn-login:hover { background: #fff; color: var(--fi-navy); }
+
+/* ---------- Hero ---------- */
+.fi-hero { background: var(--fi-navy); color: var(--fi-cream); padding: 2.5rem 0 4.5rem; }
+.fi-hero h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; line-height: 1.03; }
+.fi-hero .lead { color: var(--fi-navy-soft); max-width: 34rem; }
+.fi-announce { display: inline-block; background: var(--fi-rose); color: #fff; padding: .35rem .9rem; border-radius: 999px; font-size: .8rem; font-weight: 600; }
+.fi-stat { border-radius: var(--fi-radius); padding: 1.3rem 1.1rem; height: 100%; }
+.fi-stat .value { font-family: var(--fi-font-display); font-size: 2.2rem; font-weight: 800; line-height: 1.1; }
+.fi-stat .label { font-size: .8rem; font-weight: 500; }
+.fi-stat.cream { background: var(--fi-cream); color: var(--fi-navy); }
+.fi-stat.rose { background: var(--fi-rose-soft); color: #5B1129; }
+.fi-stat.lavender { background: var(--fi-lavender-soft); color: #2E2266; }
+.fi-hero .note { color: #B3C1DA; font-size: .75rem; }
+
+/* ---------- Filtre şeridi ---------- */
+.fi-filterbar { background: #fff; border-radius: var(--fi-radius); padding: 1rem; box-shadow: 0 10px 30px rgba(20,40,75,.10); margin-top: -2.25rem; position: relative; }
+.fi-chip { display: inline-flex; align-items: center; gap: .35rem; font-size: .875rem; font-weight: 600; padding: .6rem 1.1rem; border-radius: 999px; border: 1px solid #CFD8D3; background: #fff; color: var(--fi-ink); text-decoration: none; }
+.fi-chip:hover { border-color: var(--fi-navy); color: var(--fi-navy); }
+.fi-chip.active { background: var(--fi-navy); border-color: var(--fi-navy); color: var(--fi-cream); }
+
+/* ---------- Paket kartı ---------- */
+.fi-card { background: #fff; border-radius: 22px; overflow: hidden; box-shadow: 0 2px 10px rgba(28,36,33,.06); display: flex; flex-direction: column; height: 100%; transition: transform .15s ease, box-shadow .15s ease; }
+.fi-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(20,40,75,.12); }
+.fi-card-cover { position: relative; height: 150px; background-color: var(--fi-navy-soft); background-size: cover; background-position: center; }
+.fi-card-cover .badge-stock { position: absolute; top: 14px; left: 14px; background: #fff; color: var(--fi-ink); padding: .35rem .75rem; border-radius: 999px; font-size: .8rem; font-weight: 600; }
+.fi-card-cover .badge-off { position: absolute; top: 14px; right: 14px; background: var(--fi-rose); color: #fff; padding: .35rem .75rem; border-radius: 999px; font-size: .8rem; font-weight: 700; }
+.fi-card-logo { position: absolute; left: 14px; bottom: -22px; width: 48px; height: 48px; border-radius: 50%; background: var(--fi-navy); color: var(--fi-cream); border: 3px solid #fff; display: flex; align-items: center; justify-content: center; font-family: var(--fi-font-display); font-weight: 800; overflow: hidden; }
+.fi-card-logo img { width: 100%; height: 100%; object-fit: cover; }
+.fi-card-body { padding: 1.9rem 1.1rem 1.1rem; display: flex; flex-direction: column; gap: .35rem; flex-grow: 1; }
+.fi-card-meta { font-size: .8rem; color: var(--fi-muted); font-weight: 500; }
+.fi-card-title { font-family: var(--fi-font-body); font-size: 1.2rem; font-weight: 600; margin: 0; letter-spacing: 0; }
+.fi-card-time { font-size: .875rem; color: #3E4A45; display: flex; align-items: center; gap: .4rem; }
+.fi-card-time .left { color: var(--fi-lavender); font-weight: 600; }
+
+/* Fiyat (Custom Html Helper "PriceTag" bu sınıfları üretecek) */
+.fi-price-old { font-size: .875rem; color: #6B7772; text-decoration: line-through; }
+.fi-price-new { font-family: var(--fi-font-display); font-size: 1.75rem; font-weight: 800; color: var(--fi-navy); line-height: 1; }
+
+/* ---------- Bölümler ---------- */
+.fi-section-title { font-size: 2rem; font-weight: 800; color: var(--fi-navy); margin: 0; }
+.fi-step { background: #fff; border-radius: var(--fi-radius); padding: 1.5rem; height: 100%; }
+.fi-step .num { font-family: var(--fi-font-display); font-size: 1.9rem; font-weight: 800; color: var(--fi-rose); }
+.fi-step p { color: #3E4A45; margin: 0; }
+.fi-empty { background: #fff; border-radius: var(--fi-radius); padding: 2.5rem 1.5rem; text-align: center; color: var(--fi-muted); }
+
+/* Sayfalama */
+.pagination { --bs-pagination-color: var(--fi-navy); --bs-pagination-active-bg: var(--fi-navy); --bs-pagination-active-border-color: var(--fi-navy); --bs-pagination-border-radius: 12px; gap: .4rem; }
+.pagination .page-link { border-radius: 12px !important; min-width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; font-weight: 600; border: 0; }
+
+/* Formlar */
+.form-control, .form-select { border-radius: 12px; padding: .65rem .9rem; border-color: #CFD8D3; }
+.form-control:focus, .form-select:focus { border-color: var(--fi-navy); box-shadow: 0 0 0 .2rem rgba(20,40,75,.15); }
+.field-validation-error, .validation-summary-errors { color: var(--fi-rose-dark); font-size: .875rem; }
+.input-validation-error { border-color: var(--fi-rose) !important; }
+.fi-panel { background: #fff; border-radius: var(--fi-radius); padding: 2rem; box-shadow: 0 2px 10px rgba(28,36,33,.06); }
+
+/* ---------- Alt bilgi ---------- */
+.fi-footer { background: var(--fi-ink); color: #C9D3CE; padding: 2rem 0; font-size: .875rem; flex-shrink: 0; }
+.fi-footer a { color: #C9D3CE; }
+.fi-footer a:hover { color: #fff; }
+
+/* SweetAlert2 butonlarını temaya uydur */
+.swal2-confirm.swal2-styled { background-color: var(--fi-navy) !important; border-radius: 12px !important; }
+.swal2-deny.swal2-styled, .swal2-cancel.swal2-styled { border-radius: 12px !important; }
+
+@media (prefers-reduced-motion: reduce) {
+    .fi-card { transition: none; }
+    .fi-card:hover { transform: none; }
+}

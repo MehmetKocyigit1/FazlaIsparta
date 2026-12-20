@@ -1,0 +1,15 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Hata";
+}
+<div class="container py-5">
+    <div class="fi-panel text-center mx-auto" style="max-width: 560px">
+        <h1 class="h3" style="color: var(--fi-navy)">Bir şeyler ters gitti</h1>
+        <p class="text-secondary mb-4">İsteğiniz işlenirken beklenmeyen bir hata oluştu. Lütfen biraz sonra tekrar deneyin.</p>
+        @if (Model.ShowRequestId)
+        {
+            <p class="small text-secondary">Hata kodu: <code>@Model.RequestId</code></p>
+        }
+        <a class="btn btn-primary" asp-area="" asp-controller="Home" asp-action="Index">Ana sayfaya dön</a>
+    </div>
+</div>

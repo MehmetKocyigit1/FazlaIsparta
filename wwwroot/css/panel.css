@@ -1,0 +1,65 @@
+/* =========================================================
+   Fazla Isparta – Admin ve İşletme paneli (AdminLTE 4 üzerine tema)
+   ========================================================= */
+:root {
+    --fi-navy: #14284B;
+    --fi-navy-dark: #0B1A33;
+    --fi-navy-soft: #D5DEEE;
+    --fi-cream: #FBF6EE;
+    --fi-rose: #C2335C;
+    --fi-rose-dark: #A1264B;
+    --fi-lavender: #6E5BA8;
+    --fi-ink: #1C2421;
+    --bs-body-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --bs-primary: #14284B;
+    --bs-primary-rgb: 20, 40, 75;
+    --bs-link-color: #14284B;
+    --bs-link-color-rgb: 20, 40, 75;
+}
+
+body.fi-panel-body { background: #F3F1EC; color: var(--fi-ink); }
+.app-main { background: #F3F1EC; }
+h1, h2, .h1, .h2, .h3, .fi-display { font-family: 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing: -0.02em; }
+.app-content-header h1 { color: var(--fi-navy); font-weight: 800; }
+
+/* Kenar çubuğu: lacivert */
+.app-sidebar { background-color: var(--fi-navy) !important; }
+.app-sidebar .sidebar-brand { border-bottom-color: rgba(251,246,238,.15); }
+.fi-brand { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800 !important; color: var(--fi-cream); }
+.fi-brand span { color: #F4B6C7; }
+.fi-brand small { font-family: 'Inter', sans-serif; font-size: .7rem; font-weight: 600; color: #B3C1DA; }
+.app-sidebar .nav-link { color: #D5DEEE; border-radius: 10px; }
+.app-sidebar .nav-link:hover { background: rgba(251,246,238,.08); color: #fff; }
+.app-sidebar .nav-link.active { background: rgba(251,246,238,.16) !important; color: #fff !important; font-weight: 600; }
+.app-sidebar .nav-header { color: #B3C1DA; font-size: .7rem; letter-spacing: .08em; }
+
+/* Kartlar ve KPI kutuları */
+.card { border: 0; border-radius: 16px; box-shadow: 0 2px 10px rgba(28,36,33,.06); }
+.card-header { background: transparent; border-bottom-color: #EFECE6; }
+.card-title { color: var(--fi-navy); font-weight: 700; }
+.fi-kpi { background: #fff; border-radius: 16px; padding: 1.1rem 1.2rem; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(28,36,33,.06); }
+.fi-kpi .label { font-size: .8rem; color: #55625C; font-weight: 500; }
+.fi-kpi .value { font-family: 'Bricolage Grotesque', sans-serif; font-size: 2.1rem; font-weight: 800; color: var(--fi-navy); line-height: 1.15; }
+.text-rose { color: var(--fi-rose) !important; }
+.text-lavender { color: var(--fi-lavender) !important; }
+.fi-verify { background: var(--fi-navy); color: var(--fi-cream); border-radius: 18px; padding: 1.4rem; height: 100%; }
+.fi-verify h2 { color: var(--fi-cream); }
+.fi-verify p { color: #D5DEEE; }
+
+/* Butonlar */
+.btn { font-weight: 600; border-radius: 12px; }
+.btn-primary { --bs-btn-bg: var(--fi-navy); --bs-btn-border-color: var(--fi-navy); --bs-btn-hover-bg: var(--fi-navy-dark); --bs-btn-hover-border-color: var(--fi-navy-dark); --bs-btn-active-bg: var(--fi-navy-dark); --bs-btn-active-border-color: var(--fi-navy-dark); }
+.btn-rose { --bs-btn-color: #fff; --bs-btn-bg: var(--fi-rose); --bs-btn-border-color: var(--fi-rose); --bs-btn-hover-color: #fff; --bs-btn-hover-bg: var(--fi-rose-dark); --bs-btn-hover-border-color: var(--fi-rose-dark); --bs-btn-active-color: #fff; --bs-btn-active-bg: var(--fi-rose-dark); }
+
+/* Formlar ve doğrulama */
+.form-control, .form-select { border-radius: 10px; }
+.form-control:focus, .form-select:focus { border-color: var(--fi-navy); box-shadow: 0 0 0 .2rem rgba(20,40,75,.15); }
+.field-validation-error, .validation-summary-errors { color: var(--fi-rose-dark); font-size: .875rem; }
+.input-validation-error { border-color: var(--fi-rose) !important; }
+
+/* DataTables */
+table.dataTable thead th { color: #55625C; font-weight: 600; }
+.dt-container .page-item.active .page-link { background: var(--fi-navy); border-color: var(--fi-navy); }
+
+/* SweetAlert2 */
+.swal2-confirm.swal2-styled { background-color: var(--fi-navy) !important; border-radius: 12px !important; }

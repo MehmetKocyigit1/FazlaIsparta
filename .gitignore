@@ -1,0 +1,30 @@
+# Derleme çıktıları (teslim zip'ine de konmamalı)
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# VS Code / Rider
+.vscode/
+.idea/
+
+# Yayın profilleri ve gizli ayarlar
+*.pubxml
+*.publishproj
+PublishProfiles/
+appsettings.Production.json
+secrets.json
+
+# Diğer
+*.log
+TestResults/
+.DS_Store
+Thumbs.db

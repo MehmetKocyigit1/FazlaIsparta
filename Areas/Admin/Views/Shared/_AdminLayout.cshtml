@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <partial name="_PanelHead" />
+    <title>@ViewData["Title"] - Yönetim Paneli - Fazla Isparta</title>
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="layout-fixed sidebar-expand-lg fi-panel-body">
+    <div class="app-wrapper">
+        <nav class="app-header navbar navbar-expand bg-body">
+            <div class="container-fluid">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" data-lte-toggle="sidebar" href="#" role="button" aria-label="Menüyü daralt/genişlet"><i class="bi bi-list"></i></a>
+                    </li>
+                    <li class="nav-item d-none d-md-block">
+                        <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index" target="_blank">Siteyi görüntüle <i class="bi bi-box-arrow-up-right small"></i></a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><span class="nav-link"><i class="bi bi-person-circle"></i> Yönetici</span></li>
+                </ul>
+            </div>
+        </nav>
+
+        <aside class="app-sidebar shadow" data-bs-theme="dark">
+            <div class="sidebar-brand">
+                <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="brand-link">
+                    <img src="~/images/logo.svg" alt="" class="brand-image" />
+                    <span class="brand-text fi-brand">fazla<span>isparta</span> <small>yönetim</small></span>
+                </a>
+            </div>
+            <div class="sidebar-wrapper">
+                <nav class="mt-2" aria-label="Yönetim menüsü">
+                    <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="navigation" data-accordion="false">
+                        <li class="nav-item"><a class="nav-link" asp-area="Admin" asp-controller="Dashboard" asp-action="Index"><i class="nav-icon bi bi-speedometer2"></i><p>Dashboard</p></a></li>
+                        <li class="nav-header">YÖNETİM</li>
+                        <li class="nav-item"><a class="nav-link" asp-area="Admin" asp-controller="Businesses" asp-action="Index"><i class="nav-icon bi bi-shop"></i><p>İşletmeler</p></a></li>
+                        <li class="nav-item"><a class="nav-link" asp-area="Admin" asp-controller="Reservations" asp-action="Index"><i class="nav-icon bi bi-receipt"></i><p>Rezervasyonlar</p></a></li>
+                        <li class="nav-item"><a class="nav-link" asp-area="Admin" asp-controller="Users" asp-action="Index"><i class="nav-icon bi bi-people"></i><p>Kullanıcılar</p></a></li>
+                        <li class="nav-header">İÇERİK</li>
+                        <li class="nav-item"><a class="nav-link" asp-area="Admin" asp-controller="Categories" asp-action="Index"><i class="nav-icon bi bi-tags"></i><p>Kategoriler</p></a></li>
+                        <li class="nav-item"><a class="nav-link" asp-area="Admin" asp-controller="Announcements" asp-action="Index"><i class="nav-icon bi bi-megaphone"></i><p>Duyurular</p></a></li>
+                        <li class="nav-item"><a class="nav-link" asp-area="Admin" asp-controller="Faq" asp-action="Index"><i class="nav-icon bi bi-question-circle"></i><p>SSS</p></a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <main class="app-main">
+            <div class="app-content-header">
+                <div class="container-fluid">
+                    <h1 class="mb-0 h3">@ViewData["Title"]</h1>
+                </div>
+            </div>
+            <div class="app-content">
+                <div class="container-fluid">
+                    @RenderBody()
+                </div>
+            </div>
+        </main>
+
+        <footer class="app-footer small">
+            Fazla Isparta Yönetim Paneli · &copy; @DateTime.Now.Year
+        </footer>
+    </div>
+
+    <partial name="_Flash" />
+    <partial name="_PanelScripts" />
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

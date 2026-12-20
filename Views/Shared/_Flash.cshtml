@@ -1,0 +1,9 @@
+@* Controller'da TempData["Success"] / TempData["Error"] atanırsa sayfa açılınca SweetAlert2 ile gösterilir (site.js / panel.js). *@
+@if (TempData["Success"] is string success)
+{
+    <div id="fi-flash" hidden data-type="success" data-title="Başarılı" data-message="@success"></div>
+}
+else if (TempData["Error"] is string error)
+{
+    <div id="fi-flash" hidden data-type="error" data-title="Hata" data-message="@error"></div>
+}
