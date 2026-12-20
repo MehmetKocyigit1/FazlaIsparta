@@ -18,12 +18,15 @@ namespace FazlaISPARTA.ViewModels.Account
         [Display(Name = "Beni hatırla")]
         public bool RememberMe { get; set; }
 
+        /// <summary>Kullanıcı girişi mi, işletme girişi mi? (sayfanın üstündeki sekmeler)</summary>
+        public AccountType AccountType { get; set; } = AccountType.User;
+
         public string? ReturnUrl { get; set; }
     }
 
     public enum AccountType
     {
-        [Display(Name = "Kullanıcı (öğrenci)")]
+        [Display(Name = "Kullanıcı")]
         User = 0,
         [Display(Name = "İşletme")]
         Business = 1

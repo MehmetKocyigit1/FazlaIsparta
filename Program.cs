@@ -78,6 +78,7 @@ namespace FazlaISPARTA
             builder.Services.AddScoped<IImpactService, ImpactService>();
             builder.Services.AddScoped<IDashboardService, DashboardService>();
             builder.Services.AddScoped<IUserAdminService, UserAdminService>();
+            builder.Services.AddScoped<IStudentService, StudentService>();
 
             // Arka plan görevi (5 dakikada bir süresi geçen paket/rezervasyonları işler)
             builder.Services.AddHostedService<PackageExpirationService>();

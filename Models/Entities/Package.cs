@@ -21,6 +21,15 @@ namespace FazlaISPARTA.Models.Entities
         public decimal OriginalPrice { get; set; }
         public decimal DiscountedPrice { get; set; }
 
+        /// <summary>Doğrulanmış öğrencilere uygulanan ek indirimli fiyat (isteğe bağlı, DiscountedPrice'tan küçük).</summary>
+        public decimal? StudentPrice { get; set; }
+
+        /// <summary>true ise paketi sadece öğrenci doğrulaması yapmış kullanıcılar rezerve edebilir.</summary>
+        public bool IsStudentOnly { get; set; }
+
+        /// <summary>Öğrencilere verilen ekstra (ör. "Yanında 1 çay ikram"). İsteğe bağlı.</summary>
+        public string? StudentPerk { get; set; }
+
         public int TotalQuantity { get; set; }
         public int RemainingQuantity { get; set; }
 

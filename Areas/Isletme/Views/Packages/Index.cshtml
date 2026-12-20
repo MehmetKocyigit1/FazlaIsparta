@@ -25,7 +25,7 @@
         var table = fiDataTable('#packages', '/Isletme/Packages/Data', [
             { data: 'title', render: function (d) { return '<strong>' + fiEsc(d) + '</strong>'; } },
             { data: 'category' },
-            { data: 'price', orderable: false },
+            { data: 'price', orderable: false, render: function (d, t, r) { return fiEsc(d) + (r.studentInfo ? '<div class="small fi-student-text"><i class="bi bi-mortarboard-fill"></i> ' + fiEsc(r.studentInfo) + '</div>' : ''); } },
             { data: 'stock', orderable: false },
             { data: 'pickup' },
             { data: 'status', render: function (d, t, r) { return fiStatusBadge(d, r.statusText); } },

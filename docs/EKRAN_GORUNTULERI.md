@@ -39,3 +39,17 @@ Uygulama SQL Server 2022 üzerinde çalıştırılıp otomatik tarayıcıyla al�
 | [admin-kullanicilar.png](ekran-goruntuleri/admin-kullanicilar.png) | Kullanıcılar tablosu | 18 |
 | [admin-rezervasyonlar.png](ekran-goruntuleri/admin-rezervasyonlar.png) | Tüm rezervasyonlar | 18 |
 | [404.png](ekran-goruntuleri/404.png) | Türkçe 404 sayfası | 4 |
+| [giris-kullanici.png](ekran-goruntuleri/giris-kullanici.png) | Giriş: Kullanıcı sekmesi | 22, ekstra |
+| [giris-isletme.png](ekran-goruntuleri/giris-isletme.png) | Giriş: İşletme sekmesi | 22, ekstra |
+| [giris-yanlis-sekme.png](ekran-goruntuleri/giris-yanlis-sekme.png) | İşletme hesabıyla Kullanıcı sekmesinden giriş engeli | 23 |
+| [kayit-isletme-sekme.png](ekran-goruntuleri/kayit-isletme-sekme.png) | Kayıt: İşletme sekmesi | 22 |
+| [ogrenci-dogrulama.png](ekran-goruntuleri/ogrenci-dogrulama.png) | Girişten sonra öğrenci doğrulama sayfası | ekstra |
+| [ogrenci-dogrulama-hata.png](ekran-goruntuleri/ogrenci-dogrulama-hata.png) | Okul e-postası değilse hata (client + server) | 13, 14 |
+| [ogrenci-dogrulandi.png](ekran-goruntuleri/ogrenci-dogrulandi.png) | Doğrulanmış öğrenci | ekstra |
+| [ogrenci-ozel-paket-kilitli.png](ekran-goruntuleri/ogrenci-ozel-paket-kilitli.png) | Doğrulama öncesi öğrenciye özel paket kilitli | ekstra |
+| [ogrenci-ozel-paket.png](ekran-goruntuleri/ogrenci-ozel-paket.png) | Doğrulama sonrası öğrenciye özel paket rezerve edildi | ekstra |
+| [rezervasyonlarim-ogrenci.png](ekran-goruntuleri/rezervasyonlarim-ogrenci.png) | Öğrenci fiyatıyla rezervasyon | ekstra |
+| [paketler-ogrenci-filtre.png](ekran-goruntuleri/paketler-ogrenci-filtre.png) | Öğrenci fırsatları filtresi | 16, ekstra |
+| [isletme-paket-ogrenci-dogrulama.png](ekran-goruntuleri/isletme-paket-ogrenci-dogrulama.png) | Paket formu: öğrenci fiyatı indirimli fiyattan küçük olmalı | 13, 14 |
+| [isletme-paketler-ogrenci.png](ekran-goruntuleri/isletme-paketler-ogrenci.png) | İşletme tablosunda öğrenci seçenekleri | 18 |
+| [isletme-rezervasyonlar-ogrenci.png](ekran-goruntuleri/isletme-rezervasyonlar-ogrenci.png) | İşletme rezervasyonlarında tutar ve öğrenci rozeti | 18 |

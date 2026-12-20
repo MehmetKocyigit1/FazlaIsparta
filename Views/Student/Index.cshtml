@@ -1,0 +1,56 @@
+@model StudentVerificationViewModel
+@{
+    ViewData["Title"] = "Öğrenci doğrulama";
+}
+<div class="container py-5">
+    <div class="fi-panel mx-auto" style="max-width: 560px">
+        <div class="d-flex align-items-center gap-3 mb-3">
+            <span class="fi-student-icon"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i></span>
+            <div>
+                <h1 class="h3 mb-0" style="color: var(--fi-navy)">Öğrenci doğrulama</h1>
+                <p class="text-secondary mb-0 small">Öğrenci fiyatları ve öğrencilere özel paketler için</p>
+            </div>
+        </div>
+
+        @if (Model.IsVerified)
+        {
+            <div class="alert alert-success d-flex gap-2 align-items-start">
+                <i class="bi bi-patch-check-fill fs-5" aria-hidden="true"></i>
+                <div>
+                    <strong>Öğrenci hesabın doğrulandı.</strong><br />
+                    <span class="small">@Model.VerifiedEmail · @Model.VerifiedAtText</span>
+                </div>
+            </div>
+            <p>İşletmelerin öğrencilere verdiği ek indirimler rezervasyonda otomatik uygulanır. Öğrenciye özel paketleri de rezerve edebilirsin.</p>
+            <a class="btn btn-rose" asp-controller="Packages" asp-action="Index" asp-route-student="true"><i class="bi bi-mortarboard" aria-hidden="true"></i> Öğrenci fırsatlarını gör</a>
+        }
+        else
+        {
+            <ul class="fi-student-perks list-unstyled mb-4">
+                <li><i class="bi bi-tag" aria-hidden="true"></i> Bazı paketlerde öğrencilere ek indirim</li>
+                <li><i class="bi bi-stars" aria-hidden="true"></i> Sadece öğrencilere açılan paketler</li>
+                <li><i class="bi bi-cup-hot" aria-hidden="true"></i> İşletmelerin öğrencilere ekstraları (ör. yanında çay)</li>
+            </ul>
+
+            <form asp-action="Index" method="post" novalidate>
+                <input type="hidden" asp-for="ReturnUrl" />
+                <div class="mb-3">
+                    <label asp-for="StudentEmail" class="form-label"></label>
+                    <input asp-for="StudentEmail" class="form-control" placeholder="ogrencino@ogr.universite.edu.tr" autocomplete="email" />
+                    <div class="form-text">Üniversitenin verdiği <strong>.edu.tr</strong> uzantılı adresini gir. Bir okul e-postası sadece bir hesapta kullanılabilir.</div>
+                    <span asp-validation-for="StudentEmail" class="field-validation-error d-block" style="min-height: 1.4em"></span>
+                </div>
+                <div class="d-flex flex-wrap gap-2 align-items-center">
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-patch-check" aria-hidden="true"></i> Doğrula</button>
+                    @if (Model.AfterLogin)
+                    {
+                        <a class="btn btn-link" href="@(string.IsNullOrEmpty(Model.ReturnUrl) ? Url.Action("Index", "Home") : Model.ReturnUrl)">Şimdi değil, devam et</a>
+                    }
+                </div>
+            </form>
+        }
+    </div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

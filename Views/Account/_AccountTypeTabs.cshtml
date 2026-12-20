@@ -1,0 +1,14 @@
+@model AccountType
+@* Giriş ve kayıt sayfalarının ortak "Kullanıcı / İşletme" sekmeleri. Radio input'lar formla birlikte AccountType olarak gönderilir. *@
+<div class="fi-account-tabs" role="radiogroup" aria-label="Hesap türü">
+    <input type="radio" class="btn-check" name="AccountType" id="type-user" value="@AccountType.User" @(Model == AccountType.User ? "checked" : null) />
+    <label for="type-user">
+        <i class="bi bi-mortarboard" aria-hidden="true"></i>
+        <span><strong>Kullanıcı</strong><small>Öğrenci ve paket alanlar</small></span>
+    </label>
+    <input type="radio" class="btn-check" name="AccountType" id="type-business" value="@AccountType.Business" @(Model == AccountType.Business ? "checked" : null) />
+    <label for="type-business">
+        <i class="bi bi-shop" aria-hidden="true"></i>
+        <span><strong>İşletme</strong><small>Fırın, pastane, kafe, restoran</small></span>
+    </label>
+</div>

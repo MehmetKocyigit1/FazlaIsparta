@@ -62,6 +62,35 @@
                     }
                 </div>
 
+                @* Öğrenci seçenekleri: hepsi isteğe bağlı *@
+                <div class="col-12">
+                    <div class="fi-student-form">
+                        <div class="fw-semibold mb-2"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i> Öğrenci seçenekleri <span class="text-secondary fw-normal small">(isteğe bağlı)</span></div>
+                        <div class="row g-3">
+                            <div class="col-sm-4">
+                                <label asp-for="StudentPrice" class="form-label"></label>
+                                <div class="input-group">
+                                    <input asp-for="StudentPrice" type="number" step="0.01" min="1" class="form-control" placeholder="Boş = yok" />
+                                    <span class="input-group-text">₺</span>
+                                </div>
+                                <span asp-validation-for="StudentPrice" class="field-validation-error"></span>
+                                <div class="form-text">Doğrulanmış öğrenciler bu fiyatı öder.</div>
+                            </div>
+                            <div class="col-sm-8">
+                                <label asp-for="StudentPerk" class="form-label"></label>
+                                <input asp-for="StudentPerk" class="form-control" placeholder="Örn. Yanında 1 çay ikram / ekstra poğaça" />
+                                <span asp-validation-for="StudentPerk" class="field-validation-error"></span>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check form-switch">
+                                    <input asp-for="IsStudentOnly" class="form-check-input" role="switch" />
+                                    <label asp-for="IsStudentOnly" class="form-check-label"></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="col-sm-6">
                     <label asp-for="PickupStart" class="form-label"></label>
                     <input asp-for="PickupStart" class="form-control" />

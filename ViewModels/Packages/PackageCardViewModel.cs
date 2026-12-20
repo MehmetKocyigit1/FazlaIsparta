@@ -15,6 +15,12 @@ namespace FazlaISPARTA.ViewModels.Packages
         public string CategoryIcon { get; set; } = "bi-basket";
         public decimal OriginalPrice { get; set; }
         public decimal DiscountedPrice { get; set; }
+        /// <summary>Doğrulanmış öğrenciye uygulanan fiyat (yoksa null).</summary>
+        public decimal? StudentPrice { get; set; }
+        public bool IsStudentOnly { get; set; }
+        public string? StudentPerk { get; set; }
+        /// <summary>Kartta öğrenci fırsatı rozeti gösterilsin mi?</summary>
+        public bool HasStudentDeal => StudentPrice.HasValue || IsStudentOnly || !string.IsNullOrEmpty(StudentPerk);
         public int RemainingQuantity { get; set; }
         public DateTime PickupStartUtc { get; set; }
         public DateTime PickupEndUtc { get; set; }

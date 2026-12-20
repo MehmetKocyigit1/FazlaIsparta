@@ -44,7 +44,7 @@
                 {
                     <div class="table-responsive">
                         <table class="table align-middle mb-0">
-                            <thead><tr><th>Kod</th><th>Müşteri</th><th>Paket</th><th>Teslim</th><th>Durum</th></tr></thead>
+                            <thead><tr><th>Kod</th><th>Müşteri</th><th>Paket</th><th>Teslim</th><th>Tutar</th><th>Durum</th></tr></thead>
                             <tbody>
                                 @foreach (var r in Model.TodaysReservations)
                                 {
@@ -53,6 +53,7 @@
                                         <td>@r.Customer</td>
                                         <td>@r.Package</td>
                                         <td class="small">@r.Pickup</td>
+                                        <td class="text-nowrap">@r.Price @if (r.IsStudentPrice) { <span class="badge fi-student-badge">öğrenci</span> }</td>
                                         <td>@Html.StatusBadge(Enum.Parse<ReservationStatus>(r.Status))</td>
                                     </tr>
                                 }

@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using FazlaISPARTA.Data;
+using FazlaISPARTA.Helpers;
 using FazlaISPARTA.Models.Entities;
 using FazlaISPARTA.Models.Enums;
 using FazlaISPARTA.Services.Interfaces;
@@ -51,10 +52,18 @@ namespace FazlaISPARTA.Services
             if (now >= package.PickupEndUtc)
                 return Fail("Bu paketin teslim saati geçti.");
 
+            // Öğrenciye özel paket: sadece okul e-postasıyla doğrulanmış kullanıcılar alabilir.
+            if (package.IsStudentOnly && !user.IsStudentVerified)
+                return Fail("Bu paket öğrencilere özel. Rezerve etmek için önce öğrenci doğrulamasını yapın (Hesabım > Öğrenci doğrulama).", package.RemainingQuantity);
+
             bool alreadyReserved = await _db.Reservations.AnyAsync(r =>
                 r.PackageId == packageId && r.UserId == userId && r.Status == ReservationStatus.Pending);
             if (alreadyReserved)
                 return Fail("Bu pakette zaten bekleyen bir rezervasyonunuz var. Rezervasyonlarım sayfasından görebilirsiniz.", package.RemainingQuantity);
+
+            // Ödenecek tutar rezervasyon anında sabitlenir: doğrulanmış öğrenciye öğrenci fiyatı (varsa) uygulanır.
+            bool isStudentPrice = user.IsStudentVerified && package.StudentPrice.HasValue;
+            decimal price = isStudentPrice ? package.StudentPrice!.Value : package.DiscountedPrice;
 
             // Stok düş. Son paket gittiyse durum "Tükendi" olur.
             package.RemainingQuantity -= 1;
@@ -66,6 +75,8 @@ namespace FazlaISPARTA.Services
                 PackageId = package.Id,
                 UserId = userId,
                 PickupCode = await GenerateUniqueCodeAsync(package.Id),
+                Price = price,
+                IsStudentPrice = isStudentPrice,
                 Status = ReservationStatus.Pending,
                 CreatedAt = now
             };
@@ -86,7 +97,9 @@ namespace FazlaISPARTA.Services
             return new ReserveResultViewModel
             {
                 Success = true,
-                Message = "Rezervasyonunuz alındı! Teslim saatinde işletmeye bu kodu söyleyin.",
+                Message = isStudentPrice
+                    ? $"Rezervasyonunuz öğrenci fiyatıyla ({HtmlHelperExtensions.FormatPrice(price)}) alındı! Teslim saatinde işletmeye bu kodu söyleyin."
+                    : "Rezervasyonunuz alındı! Teslim saatinde işletmeye bu kodu söyleyin.",
                 PickupCode = reservation.PickupCode,
                 Remaining = package.RemainingQuantity
             };
@@ -158,7 +171,8 @@ namespace FazlaISPARTA.Services
                     PickupStartUtc = r.Package.PickupStartUtc,
                     PickupEndUtc = r.Package.PickupEndUtc,
                     OriginalPrice = r.Package.OriginalPrice,
-                    DiscountedPrice = r.Package.DiscountedPrice,
+                    Price = r.Price,
+                    IsStudentPrice = r.IsStudentPrice,
                     MyRating = r.Review != null ? r.Review.Rating : null,
                     CreatedAtUtc = r.CreatedAt
                 })
@@ -299,7 +313,8 @@ namespace FazlaISPARTA.Services
                 .Select(r => new
                 {
                     r.Id, r.PickupCode, Customer = r.User.FullName, Business = r.Package.Business.Name,
-                    Package = r.Package.Title, r.Package.PickupStartUtc, r.Package.PickupEndUtc, r.CreatedAt, r.Status
+                    Package = r.Package.Title, r.Package.PickupStartUtc, r.Package.PickupEndUtc, r.CreatedAt, r.Status,
+                    r.Price, r.IsStudentPrice
                 })
                 .ToListAsync();
 
@@ -317,6 +332,8 @@ namespace FazlaISPARTA.Services
                     Package = r.Package,
                     Pickup = _time.FormatPickupRange(r.PickupStartUtc, r.PickupEndUtc),
                     CreatedAt = _time.FormatDateTime(r.CreatedAt),
+                    Price = HtmlHelperExtensions.FormatPrice(r.Price),
+                    IsStudentPrice = r.IsStudentPrice,
                     Status = r.Status.ToString(),
                     StatusText = StatusText(r.Status)
                 })
@@ -329,7 +346,7 @@ namespace FazlaISPARTA.Services
             var rows = await _db.Reservations.AsNoTracking()
                 .Where(r => r.Package.BusinessId == businessId && r.Package.PickupStartUtc >= start && r.Package.PickupStartUtc < end)
                 .OrderBy(r => r.Status).ThenBy(r => r.Package.PickupStartUtc)
-                .Select(r => new { r.Id, r.PickupCode, Customer = r.User.FullName, Package = r.Package.Title, r.Package.PickupStartUtc, r.Package.PickupEndUtc, r.Status })
+                .Select(r => new { r.Id, r.PickupCode, Customer = r.User.FullName, Package = r.Package.Title, r.Package.PickupStartUtc, r.Package.PickupEndUtc, r.Status, r.Price, r.IsStudentPrice })
                 .Take(20)
                 .ToListAsync();
 
@@ -340,6 +357,8 @@ namespace FazlaISPARTA.Services
                 Customer = r.Customer,
                 Package = r.Package,
                 Pickup = _time.FormatPickupRange(r.PickupStartUtc, r.PickupEndUtc),
+                Price = HtmlHelperExtensions.FormatPrice(r.Price),
+                IsStudentPrice = r.IsStudentPrice,
                 Status = r.Status.ToString(),
                 StatusText = StatusText(r.Status)
             }).ToList();

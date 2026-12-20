@@ -49,6 +49,37 @@
                 <div class="fi-detail-row"><i class="bi bi-clock" aria-hidden="true"></i><div><strong>Teslim saati</strong><br />@c.PickupText</div></div>
                 <div class="fi-detail-row"><i class="bi bi-cash-coin" aria-hidden="true"></i><div><strong>Ödeme</strong><br />Teslimde işletmeye yapılır.</div></div>
 
+                @if (c.HasStudentDeal)
+                {
+                    @* Öğrenci fırsatı: öğrenci fiyatı, öğrenciye özel paket, öğrenciye ekstra *@
+                    <div class="fi-student-box mt-3">
+                        <div class="d-flex align-items-center gap-2 fw-semibold"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i> Öğrenci fırsatı</div>
+                        @if (c.StudentPrice.HasValue)
+                        {
+                            <div class="mt-1">Doğrulanmış öğrencilere <span class="price">@HtmlHelperExtensions.FormatPrice(c.StudentPrice.Value)</span></div>
+                        }
+                        @if (c.IsStudentOnly)
+                        {
+                            <div class="small mt-1"><i class="bi bi-lock" aria-hidden="true"></i> Bu paketi sadece öğrenci doğrulaması yapmış kullanıcılar rezerve edebilir.</div>
+                        }
+                        @if (!string.IsNullOrEmpty(c.StudentPerk))
+                        {
+                            <div class="small mt-1"><i class="bi bi-gift" aria-hidden="true"></i> Ekstra: @c.StudentPerk</div>
+                        }
+                        @if (User.IsInRole(AppRoles.User))
+                        {
+                            if (Model.IsStudentVerified)
+                            {
+                                <div class="small mt-2"><i class="bi bi-patch-check-fill" aria-hidden="true"></i> Öğrenci hesabın doğrulandı, öğrenci fiyatı otomatik uygulanır.</div>
+                            }
+                            else
+                            {
+                                <a class="btn btn-sm btn-outline-primary mt-2" asp-controller="Student" asp-action="Index" asp-route-returnUrl="@Context.Request.Path">Öğrenci doğrulaması yap</a>
+                            }
+                        }
+                    </div>
+                }
+
                 <div id="reserve-area" class="mt-3">
                     @if (Model.MyPickupCode != null)
                     {
@@ -70,10 +101,14 @@
                     {
                         <div class="alert alert-info mb-0">Rezervasyon yapmak için kullanıcı (öğrenci) hesabıyla giriş yapmalısınız.</div>
                     }
+                    else if (c.IsStudentOnly && !Model.IsStudentVerified)
+                    {
+                        <a class="btn btn-secondary w-100 btn-lg" asp-controller="Student" asp-action="Index" asp-route-returnUrl="@Context.Request.Path"><i class="bi bi-lock" aria-hidden="true"></i> Öğrencilere özel: önce doğrula</a>
+                    }
                     else
                     {
                         <button type="button" class="btn btn-rose w-100 btn-lg js-reserve" data-package-id="@c.Id"
-                                data-title="@c.Title" data-price="@HtmlHelperExtensions.FormatPrice(c.DiscountedPrice)" data-pickup="@c.PickupText">
+                                data-title="@c.Title" data-price="@HtmlHelperExtensions.FormatPrice(Model.PriceForMe)@(Model.PriceForMe != c.DiscountedPrice ? " (öğrenci fiyatı)" : "")" data-pickup="@c.PickupText">
                             <i class="bi bi-bag-plus" aria-hidden="true"></i> Rezerve et
                         </button>
                     }

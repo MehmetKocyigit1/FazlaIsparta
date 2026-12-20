@@ -186,13 +186,23 @@ namespace FazlaISPARTA.Data
                 };
             }
 
+            // Öğrenci seçenekleri olan örnekler: öğrenci fiyatı, öğrenciye ekstra ve sadece öğrencilere özel paket.
+            var eveningBread = NewPackage(businesses[0], "firin", "Akşam ekmek paketi", "Günün ekmeklerinden 3–4 çeşit, simit ve poğaça.", "Gluten, susam", 150, 60, 5, 2, 90);
+            eveningBread.StudentPrice = 50;
+            var sandwich = NewPackage(businesses[2], "kafe", "Sandviç + tatlı paketi", "2 sandviç ve bir dilim kek.", "Gluten, süt", 180, 70, 6, 2, 60);
+            sandwich.StudentPerk = "Yanında 1 çay ikram";
+            var studentMenu = NewPackage(businesses[2], "kafe", "Öğrenci menüsü: tost + ayran", "Kaşarlı tost, ayran ve günün kurabiyesi. Sadece öğrencilere.", "Gluten, süt", 110, 40, 8, 3, 90);
+            studentMenu.IsStudentOnly = true;
+            studentMenu.StudentPerk = "Kurabiye 2 adet";
+
             db.Packages.AddRange(
-                NewPackage(businesses[0], "firin", "Akşam ekmek paketi", "Günün ekmeklerinden 3–4 çeşit, simit ve poğaça.", "Gluten, susam", 150, 60, 5, 2, 90),
+                eveningBread,
                 NewPackage(businesses[0], "firin", "Simit & poğaça torbası", "6 adet karışık simit ve poğaça.", "Gluten, susam, süt", 90, 35, 3, 3, 60),
                 NewPackage(businesses[1], "pastane", "Pasta & kurabiye kutusu", "Günün pastalarından dilimler ve kurabiye.", "Gluten, süt, yumurta, fındık", 240, 95, 4, 3, 60),
                 NewPackage(businesses[1], "tatli", "Lavantalı tatlı kutusu", "Lavantalı kurabiye ve sütlü tatlı.", "Süt, yumurta", 200, 85, 2, 4, 60),
-                NewPackage(businesses[2], "kafe", "Sandviç + tatlı paketi", "2 sandviç ve bir dilim kek.", "Gluten, süt", 180, 70, 6, 2, 60),
-                NewPackage(businesses[2], "kafe", "Kek ve kurabiye paketi", "Ev yapımı kek dilimleri ve kurabiyeler.", "Gluten, süt, yumurta", 120, 45, 3, 5, 60));
+                sandwich,
+                NewPackage(businesses[2], "kafe", "Kek ve kurabiye paketi", "Ev yapımı kek dilimleri ve kurabiyeler.", "Gluten, süt, yumurta", 120, 45, 3, 5, 60),
+                studentMenu);
 
             // Örnek öğrenci hesabı
             const string studentEmail = "ogrenci@fazlaisparta.com";

@@ -15,6 +15,12 @@ namespace FazlaISPARTA.Models.Entities
         /// <summary>6 haneli teslim kodu. Aynı paket içinde benzersizdir.</summary>
         public string PickupCode { get; set; } = string.Empty;
 
+        /// <summary>Rezervasyon anında belirlenen ve teslimde ödenecek tutar (öğrenci fiyatı uygulandıysa o).</summary>
+        public decimal Price { get; set; }
+
+        /// <summary>Öğrenci fiyatı uygulandı mı?</summary>
+        public bool IsStudentPrice { get; set; }
+
         public ReservationStatus Status { get; set; } = ReservationStatus.Pending;
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;

@@ -18,6 +18,14 @@ namespace FazlaISPARTA.Models.Entities
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
+        /// <summary>Öğrenci doğrulamasında girilen okul e-postası (.edu.tr). Bir okul e-postası tek hesapta kullanılabilir.</summary>
+        public string? StudentEmail { get; set; }
+
+        /// <summary>Okul e-postası kontrolünden geçti mi? Öğrenci fiyatları ve öğrenciye özel paketler buna bağlı.</summary>
+        public bool IsStudentVerified { get; set; }
+
+        public DateTime? StudentVerifiedAt { get; set; }
+
         public Business? Business { get; set; }
         public ICollection<Reservation> Reservations { get; set; } = new List<Reservation>();
         public ICollection<Favorite> Favorites { get; set; } = new List<Favorite>();

@@ -8,7 +8,7 @@
     </div>
     <div class="card-body">
         <table id="reservations" class="table table-hover align-middle w-100">
-            <thead><tr><th>Kod</th><th>Müşteri</th><th>Paket</th><th>Teslim zamanı</th><th>Rezervasyon</th><th>Durum</th></tr></thead>
+            <thead><tr><th>Kod</th><th>Müşteri</th><th>Paket</th><th>Teslim zamanı</th><th>Tutar</th><th>Rezervasyon</th><th>Durum</th></tr></thead>
         </table>
     </div>
 </div>
@@ -19,6 +19,7 @@
             { data: 'customer' },
             { data: 'package' },
             { data: 'pickup' },
+            { data: 'price', orderable: false, render: fiPriceCell },
             { data: 'createdAt' },
             { data: 'status', render: function (d, t, r) { return fiStatusBadge(d, r.statusText); } }
         ]);

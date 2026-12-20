@@ -91,6 +91,9 @@ namespace FazlaISPARTA.Data.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
+                    b.Property<bool>("IsStudentVerified")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("LockoutEnabled")
                         .HasColumnType("bit");
 
@@ -120,6 +123,13 @@ namespace FazlaISPARTA.Data.Migrations
                     b.Property<string>("SecurityStamp")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("StudentEmail")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<DateTime?>("StudentVerifiedAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<bool>("TwoFactorEnabled")
                         .HasColumnType("bit");
 
@@ -136,6 +146,10 @@ namespace FazlaISPARTA.Data.Migrations
                         .IsUnique()
                         .HasDatabaseName("UserNameIndex")
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
+
+                    b.HasIndex("StudentEmail")
+                        .IsUnique()
+                        .HasFilter("[StudentEmail] IS NOT NULL");
 
                     b.ToTable("AspNetUsers", (string)null);
                 });
@@ -343,6 +357,9 @@ namespace FazlaISPARTA.Data.Migrations
                         .HasPrecision(10, 2)
                         .HasColumnType("decimal(10,2)");
 
+                    b.Property<bool>("IsStudentOnly")
+                        .HasColumnType("bit");
+
                     b.Property<decimal>("OriginalPrice")
                         .HasPrecision(10, 2)
                         .HasColumnType("decimal(10,2)");
@@ -366,6 +383,14 @@ namespace FazlaISPARTA.Data.Migrations
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("StudentPerk")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<decimal?>("StudentPrice")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
 
                     b.Property<string>("Title")
                         .IsRequired()
@@ -400,6 +425,9 @@ namespace FazlaISPARTA.Data.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
+                    b.Property<bool>("IsStudentPrice")
+                        .HasColumnType("bit");
+
                     b.Property<int>("PackageId")
                         .HasColumnType("int");
 
@@ -408,6 +436,10 @@ namespace FazlaISPARTA.Data.Migrations
                         .HasMaxLength(6)
                         .HasColumnType("nchar(6)")
                         .IsFixedLength();
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
 
                     b.Property<string>("Status")
                         .IsRequired()

@@ -73,6 +73,8 @@ namespace FazlaISPARTA.Services
                         _ => "-"
                     },
                     NoShowCount = x.User.NoShowCount,
+                    IsStudentVerified = x.User.IsStudentVerified,
+                    StudentEmail = x.User.StudentEmail,
                     IsBanned = x.User.BannedUntil > now,
                     BannedUntil = x.User.BannedUntil > now ? _time.FormatDateTime(x.User.BannedUntil!.Value) : null,
                     CreatedAt = _time.FormatDateTime(x.User.CreatedAt)

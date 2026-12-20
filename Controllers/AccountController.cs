@@ -24,10 +24,10 @@ namespace FazlaISPARTA.Controllers
         }
 
         [HttpGet]
-        public IActionResult Login(string? returnUrl = null)
+        public IActionResult Login(string? returnUrl = null, AccountType type = AccountType.User)
         {
             if (User.Identity?.IsAuthenticated == true) return RedirectToAction("Index", "Home");
-            return View(new LoginViewModel { ReturnUrl = returnUrl });
+            return View(new LoginViewModel { ReturnUrl = returnUrl, AccountType = type });
         }
 
         [HttpPost]
@@ -43,7 +43,8 @@ namespace FazlaISPARTA.Controllers
                 return View(model);
             }
 
-            var result = await _signInManager.PasswordSignInAsync(user, model.Password, model.RememberMe, lockoutOnFailure: true);
+            // Önce sadece şifre kontrol edilir (hatalı denemeler kilit sayacına işlenir), oturum henüz açılmaz.
+            var result = await _signInManager.CheckPasswordSignInAsync(user, model.Password, lockoutOnFailure: true);
             if (result.IsLockedOut)
             {
                 ModelState.AddModelError(string.Empty, "Çok fazla hatalı deneme yapıldı. Lütfen birkaç dakika sonra tekrar deneyin.");
@@ -55,12 +56,38 @@ namespace FazlaISPARTA.Controllers
                 return View(model);
             }
 
+            // Seçilen sekme ile hesabın türü uyuşmalı (admin iki sekmeden de girebilir).
+            bool isAdmin = await _userManager.IsInRoleAsync(user, AppRoles.Admin);
+            bool isBusiness = await _userManager.IsInRoleAsync(user, AppRoles.Business);
+            if (!isAdmin && model.AccountType == AccountType.Business && !isBusiness)
+            {
+                ModelState.AddModelError(string.Empty, "Bu hesap bir işletme hesabı değil. Lütfen \"Kullanıcı\" sekmesinden giriş yapın.");
+                return View(model);
+            }
+            if (!isAdmin && model.AccountType == AccountType.User && isBusiness)
+            {
+                ModelState.AddModelError(string.Empty, "Bu bir işletme hesabı. Lütfen \"İşletme\" sekmesinden giriş yapın.");
+                return View(model);
+            }
+
+            await _signInManager.SignInAsync(user, model.RememberMe);
+
+            // Öğrenci doğrulaması girişten sonra istenir: doğrulanmamış kullanıcıya bu tarayıcıda bir kez sorulur.
+            if (await _userManager.IsInRoleAsync(user, AppRoles.User) && !user.IsStudentVerified && !Request.Cookies.ContainsKey(StudentPromptCookie))
+            {
+                Response.Cookies.Append(StudentPromptCookie, "1", new CookieOptions { Expires = DateTimeOffset.UtcNow.AddDays(30), HttpOnly = true, IsEssential = true });
+                var back = !string.IsNullOrEmpty(model.ReturnUrl) && Url.IsLocalUrl(model.ReturnUrl) ? model.ReturnUrl : null;
+                return RedirectToAction("Index", "Student", new { afterLogin = true, returnUrl = back });
+            }
+
             // Açık yönlendirme (open redirect) saldırısına karşı sadece site içi adreslere dönülür.
             if (!string.IsNullOrEmpty(model.ReturnUrl) && Url.IsLocalUrl(model.ReturnUrl))
                 return LocalRedirect(model.ReturnUrl);
 
             return await RedirectByRoleAsync(user);
         }
+
+        private const string StudentPromptCookie = "fi-student-asked";
 
         private async Task<IActionResult> RedirectByRoleAsync(AppUser user)
         {
@@ -135,8 +162,10 @@ namespace FazlaISPARTA.Controllers
                 return RedirectToAction("Index", "Dashboard", new { area = "Isletme" });
             }
 
+            // Kayıttan sonra oturum açıldı; öğrenciyse okul e-postasıyla doğrulamasını önerelim.
+            Response.Cookies.Append(StudentPromptCookie, "1", new CookieOptions { Expires = DateTimeOffset.UtcNow.AddDays(30), HttpOnly = true, IsEssential = true });
             TempData["Success"] = "Hoş geldiniz! Artık paket rezerve edebilirsiniz.";
-            return RedirectToAction("Index", "Home");
+            return RedirectToAction("Index", "Student", new { afterLogin = true });
         }
 
         [HttpPost]

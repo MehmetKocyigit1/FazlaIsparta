@@ -103,3 +103,8 @@ function fiStatusBadge(status, text) {
                 Active: 'text-bg-success', SoldOut: 'text-bg-warning', Closed: 'text-bg-secondary' }[status] || 'text-bg-light';
     return '<span class="badge rounded-pill ' + css + '">' + fiEsc(text) + '</span>';
 }
+
+// Rezervasyon tutarı hücresi: öğrenci fiyatı uygulandıysa küçük rozet ekler.
+function fiPriceCell(price, type, row) {
+    return fiEsc(price) + (row.isStudentPrice ? ' <span class="badge fi-student-badge"><i class="bi bi-mortarboard-fill"></i> öğrenci</span>' : '');
+}

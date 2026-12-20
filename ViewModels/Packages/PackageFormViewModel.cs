@@ -41,6 +41,20 @@ namespace FazlaISPARTA.ViewModels.Packages
         [Display(Name = "İndirimli fiyat")]
         public decimal? DiscountedPrice { get; set; }
 
+        // ---- Öğrenci seçenekleri (hepsi isteğe bağlı) ----
+
+        [Range(1, 10000, ErrorMessage = "{0} {1}–{2} ₺ arasında olmalıdır.")]
+        [LessThan(nameof(DiscountedPrice))]
+        [Display(Name = "Öğrenci fiyatı")]
+        public decimal? StudentPrice { get; set; }
+
+        [Display(Name = "Sadece doğrulanmış öğrenciler rezerve edebilsin")]
+        public bool IsStudentOnly { get; set; }
+
+        [StringLength(150, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]
+        [Display(Name = "Öğrencilere ekstra")]
+        public string? StudentPerk { get; set; }
+
         [Required(ErrorMessage = "{0} zorunludur.")]
         [Range(1, 50, ErrorMessage = "{0} {1}–{2} arasında olmalıdır.")]
         [Display(Name = "Paket adedi")]

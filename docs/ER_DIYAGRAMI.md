@@ -1,6 +1,6 @@
 # Veritabanı ER diyagramı
 
-EF Core Code First ile oluşturulur (`Data/AppDbContext.cs`, `Data/Configurations/*.cs`, migration: `Data/Migrations/20261220211602_InitialCreate.cs`). Identity tabloları (AspNetRoles, AspNetUserRoles vb.) sadeleştirmek için gösterilmedi; `AspNetUsers` tablosu `AppUser` olarak yer alıyor.
+EF Core Code First ile oluşturulur (`Data/AppDbContext.cs`, `Data/Configurations/*.cs`, migration'lar: `Data/Migrations/20261220211602_InitialCreate.cs`, `Data/Migrations/20261220223854_StudentFeatures.cs`). Identity tabloları (AspNetRoles, AspNetUserRoles vb.) sadeleştirmek için gösterilmedi; `AspNetUsers` tablosu `AppUser` olarak yer alıyor.
 
 GitHub ve VS Code bu diyagramı doğrudan çizer. Rapor için görsel gerekirse kodu https://mermaid.live adresine yapıştırıp PNG indirebilirsiniz.
 
@@ -24,6 +24,9 @@ erDiagram
         string FullName
         int NoShowCount
         datetime BannedUntil "null olabilir"
+        string StudentEmail "okul e-postası, unique"
+        bool IsStudentVerified
+        datetime StudentVerifiedAt
         datetime CreatedAt
     }
     Business {
@@ -63,6 +66,9 @@ erDiagram
         string AllergenInfo
         decimal OriginalPrice "decimal(10,2)"
         decimal DiscountedPrice "decimal(10,2)"
+        decimal StudentPrice "öğrenci fiyatı, null olabilir"
+        bool IsStudentOnly
+        string StudentPerk "öğrencilere ekstra"
         int TotalQuantity
         int RemainingQuantity
         datetime PickupStartUtc
@@ -76,6 +82,8 @@ erDiagram
         int PackageId FK
         string UserId FK
         string PickupCode "6 hane; PackageId+PickupCode unique"
+        decimal Price "ödenecek tutar"
+        bool IsStudentPrice
         string Status "Pending, Completed, Cancelled, NoShow"
         datetime CreatedAt
         datetime CompletedAt

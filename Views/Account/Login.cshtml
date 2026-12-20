@@ -1,13 +1,23 @@
 @model LoginViewModel
 @{
     ViewData["Title"] = "Giriş yap";
+    var isBusiness = Model.AccountType == AccountType.Business;
 }
 <div class="container py-5">
-    <div class="fi-panel mx-auto" style="max-width: 460px">
-        <h1 class="h3 mb-1" style="color: var(--fi-navy)">Giriş yap</h1>
-        <p class="text-secondary">Hesabın yok mu? <a asp-action="Register">Kayıt ol</a></p>
-
+    <div class="fi-panel mx-auto" style="max-width: 500px">
         <form asp-action="Login" method="post" novalidate>
+            @* Kullanıcı / İşletme sekmeleri (kayıt sayfasıyla aynı partial) *@
+            <partial name="_AccountTypeTabs" model="Model.AccountType" />
+
+            <h1 class="h3 mb-1" style="color: var(--fi-navy)">
+                <span class="js-for-user @(isBusiness ? "d-none" : "")">Kullanıcı girişi</span>
+                <span class="js-for-business @(isBusiness ? "" : "d-none")">İşletme girişi</span>
+            </h1>
+            <p class="text-secondary">
+                <span class="js-for-user @(isBusiness ? "d-none" : "")">Hesabın yok mu? <a asp-action="Register" asp-route-type="User">Kayıt ol</a></span>
+                <span class="js-for-business @(isBusiness ? "" : "d-none")">Paketlerinizi ve teslimleri yönetin. İşletmeniz kayıtlı değil mi? <a asp-action="Register" asp-route-type="Business">İşletmeni kaydet</a></span>
+            </p>
+
             <input type="hidden" asp-for="ReturnUrl" />
             <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" role="alert"></div>
 
@@ -25,10 +35,21 @@
                 <input asp-for="RememberMe" class="form-check-input" />
                 <label asp-for="RememberMe" class="form-check-label"></label>
             </div>
-            <button type="submit" class="btn btn-primary w-100">Giriş yap</button>
+            <button type="submit" class="btn btn-primary w-100">
+                <span class="js-for-user @(isBusiness ? "d-none" : "")">Giriş yap</span>
+                <span class="js-for-business @(isBusiness ? "" : "d-none")">İşletme paneline giriş yap</span>
+            </button>
         </form>
     </div>
 </div>
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Sekme değişince başlık ve metinleri değiştir
+        $('input[name="AccountType"]').on('change', function () {
+            var business = this.value === 'Business';
+            $('.js-for-business').toggleClass('d-none', !business);
+            $('.js-for-user').toggleClass('d-none', business);
+        });
+    </script>
 }

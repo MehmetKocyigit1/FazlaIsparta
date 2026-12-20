@@ -46,6 +46,9 @@ namespace FazlaISPARTA.Services
                 CategoryIcon = p.Category.IconClass,
                 OriginalPrice = p.OriginalPrice,
                 DiscountedPrice = p.DiscountedPrice,
+                StudentPrice = p.StudentPrice,
+                IsStudentOnly = p.IsStudentOnly,
+                StudentPerk = p.StudentPerk,
                 RemainingQuantity = p.RemainingQuantity,
                 PickupStartUtc = p.PickupStartUtc,
                 PickupEndUtc = p.PickupEndUtc,
@@ -69,6 +72,9 @@ namespace FazlaISPARTA.Services
 
             if (!string.IsNullOrWhiteSpace(filter.District))
                 query = query.Where(p => p.Business.District == filter.District);
+
+            if (filter.Student)
+                query = query.Where(p => p.StudentPrice != null || p.IsStudentOnly || p.StudentPerk != null);
 
             if (filter.MaxPrice.HasValue && filter.MaxPrice > 0)
                 query = query.Where(p => p.DiscountedPrice <= filter.MaxPrice.Value);
@@ -117,8 +123,10 @@ namespace FazlaISPARTA.Services
             var now = _time.UtcNow;
 
             string? myCode = null;
+            bool isStudent = false;
             if (userId != null)
             {
+                isStudent = await _db.Users.AnyAsync(u => u.Id == userId && u.IsStudentVerified);
                 myCode = await _db.Reservations
                     .Where(r => r.PackageId == id && r.UserId == userId && r.Status == ReservationStatus.Pending)
                     .Select(r => r.PickupCode)
@@ -136,7 +144,8 @@ namespace FazlaISPARTA.Services
                 OpenStatusText = openText,
                 ReviewCount = await _db.Reviews.CountAsync(r => r.BusinessId == package.BusinessId),
                 IsAvailable = package.Status == PackageStatus.Active && package.RemainingQuantity > 0 && package.PickupEndUtc > now,
-                MyPickupCode = myCode
+                MyPickupCode = myCode,
+                IsStudentVerified = isStudent
             };
         }
 
@@ -202,7 +211,7 @@ namespace FazlaISPARTA.Services
             var page = await query.Skip(request.Start).Take(request.SafeLength)
                 .Select(p => new
                 {
-                    p.Id, p.Title, Category = p.Category.Name, p.OriginalPrice, p.DiscountedPrice,
+                    p.Id, p.Title, Category = p.Category.Name, p.OriginalPrice, p.DiscountedPrice, p.StudentPrice, p.IsStudentOnly, p.StudentPerk,
                     p.TotalQuantity, p.RemainingQuantity, p.PickupStartUtc, p.PickupEndUtc, p.Status,
                     HasReservations = p.Reservations.Any()
                 })
@@ -220,6 +229,7 @@ namespace FazlaISPARTA.Services
                     Title = p.Title,
                     Category = p.Category,
                     Price = $"{p.DiscountedPrice.ToString("N2", Tr)} ₺ ({p.OriginalPrice.ToString("N2", Tr)} ₺)",
+                    StudentInfo = StudentSummary(p.StudentPrice, p.IsStudentOnly, p.StudentPerk),
                     Stock = $"{p.RemainingQuantity} / {p.TotalQuantity}",
                     Pickup = _time.FormatPickupRange(p.PickupStartUtc, p.PickupEndUtc),
                     Status = p.Status.ToString(),
@@ -228,6 +238,15 @@ namespace FazlaISPARTA.Services
                     CanDelete = !p.HasReservations
                 })
             };
+        }
+
+        private static string? StudentSummary(decimal? studentPrice, bool studentOnly, string? perk)
+        {
+            var parts = new List<string>();
+            if (studentPrice.HasValue) parts.Add($"Öğrenci fiyatı {studentPrice.Value.ToString("N2", Tr)} ₺");
+            if (studentOnly) parts.Add("Sadece öğrenci");
+            if (!string.IsNullOrEmpty(perk)) parts.Add("Ekstra: " + perk);
+            return parts.Count == 0 ? null : string.Join(" · ", parts);
         }
 
         public static string PackageStatusText(PackageStatus status) => status switch
@@ -254,6 +273,9 @@ namespace FazlaISPARTA.Services
                 AllergenInfo = p.AllergenInfo,
                 OriginalPrice = p.OriginalPrice,
                 DiscountedPrice = p.DiscountedPrice,
+                StudentPrice = p.StudentPrice,
+                IsStudentOnly = p.IsStudentOnly,
+                StudentPerk = p.StudentPerk,
                 TotalQuantity = p.TotalQuantity,
                 PickupStart = _time.ToLocal(p.PickupStartUtc),
                 PickupEnd = _time.ToLocal(p.PickupEndUtc),
@@ -276,6 +298,9 @@ namespace FazlaISPARTA.Services
                 AllergenInfo = model.AllergenInfo?.Trim(),
                 OriginalPrice = model.OriginalPrice!.Value,
                 DiscountedPrice = model.DiscountedPrice!.Value,
+                StudentPrice = model.StudentPrice,
+                IsStudentOnly = model.IsStudentOnly,
+                StudentPerk = string.IsNullOrWhiteSpace(model.StudentPerk) ? null : model.StudentPerk.Trim(),
                 TotalQuantity = model.TotalQuantity!.Value,
                 RemainingQuantity = model.TotalQuantity!.Value,
                 PickupStartUtc = _time.ToUtc(model.PickupStart!.Value),
@@ -308,6 +333,9 @@ namespace FazlaISPARTA.Services
             package.AllergenInfo = model.AllergenInfo?.Trim();
             package.OriginalPrice = model.OriginalPrice!.Value;
             package.DiscountedPrice = model.DiscountedPrice!.Value;
+            package.StudentPrice = model.StudentPrice;
+            package.IsStudentOnly = model.IsStudentOnly;
+            package.StudentPerk = string.IsNullOrWhiteSpace(model.StudentPerk) ? null : model.StudentPerk.Trim();
             package.TotalQuantity = model.TotalQuantity.Value;
             package.RemainingQuantity = model.TotalQuantity.Value - reserved;
             package.PickupStartUtc = _time.ToUtc(model.PickupStart!.Value);

@@ -28,7 +28,7 @@ namespace FazlaISPARTA.Services
         private static async Task<ImpactStatsViewModel> CalculateAsync(IQueryable<Models.Entities.Reservation> completed)
         {
             var count = await completed.CountAsync();
-            var savings = await completed.SumAsync(r => (decimal?)(r.Package.OriginalPrice - r.Package.DiscountedPrice)) ?? 0m;
+            var savings = await completed.SumAsync(r => (decimal?)(r.Package.OriginalPrice - r.Price)) ?? 0m;
             return new ImpactStatsViewModel
             {
                 CompletedPackages = count,

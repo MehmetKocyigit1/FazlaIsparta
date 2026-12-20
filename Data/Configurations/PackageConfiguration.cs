@@ -15,6 +15,8 @@ namespace FazlaISPARTA.Data.Configurations
             // Para alanları: toplam 10 basamak, virgülden sonra 2 basamak.
             builder.Property(p => p.OriginalPrice).HasPrecision(10, 2);
             builder.Property(p => p.DiscountedPrice).HasPrecision(10, 2);
+            builder.Property(p => p.StudentPrice).HasPrecision(10, 2);
+            builder.Property(p => p.StudentPerk).HasMaxLength(150);
 
             // Enum, veritabanında okunabilir olsun diye metin olarak tutulur ("Active", "SoldOut", "Closed").
             builder.Property(p => p.Status).HasConversion<string>().HasMaxLength(20);

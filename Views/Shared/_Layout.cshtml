@@ -48,6 +48,7 @@
                                         <li><a class="dropdown-item" asp-area="" asp-controller="Reservations" asp-action="Index"><i class="bi bi-receipt me-2"></i>Rezervasyonlarım</a></li>
                                         <li><a class="dropdown-item" asp-area="" asp-controller="Favorites" asp-action="Index"><i class="bi bi-heart me-2"></i>Favorilerim</a></li>
                                         <li><a class="dropdown-item" asp-area="" asp-controller="Impact" asp-action="Index"><i class="bi bi-award me-2"></i>Etkim ve rozetlerim</a></li>
+                                        <li><a class="dropdown-item" asp-area="" asp-controller="Student" asp-action="Index"><i class="bi bi-mortarboard me-2"></i>Öğrenci doğrulama</a></li>
                                     }
                                     @if (User.IsInRole(AppRoles.Business))
                                     {
@@ -88,6 +89,7 @@
         <div class="container d-flex flex-wrap justify-content-between gap-3">
             <span>&copy; @DateTime.Now.Year Fazla Isparta · Gün sonu fazla gıda kurtarma platformu</span>
             <span class="d-flex gap-3">
+                <a asp-area="" asp-controller="Account" asp-action="Login" asp-route-type="Business">İşletme girişi</a>
                 <a asp-area="" asp-controller="Home" asp-action="About">Hakkımızda</a>
                 <a asp-area="" asp-controller="Faq" asp-action="Index">SSS</a>
             </span>

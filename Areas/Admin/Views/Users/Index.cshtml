@@ -4,7 +4,7 @@
 <div class="card">
     <div class="card-body">
         <table id="users" class="table table-hover align-middle w-100">
-            <thead><tr><th>Ad soyad</th><th>E-posta</th><th>Rol</th><th>Gelmedi</th><th>Yasak</th><th>Kayıt</th><th>İşlem</th></tr></thead>
+            <thead><tr><th>Ad soyad</th><th>E-posta</th><th>Rol</th><th>Öğrenci</th><th>Gelmedi</th><th>Yasak</th><th>Kayıt</th><th>İşlem</th></tr></thead>
         </table>
     </div>
 </div>
@@ -14,6 +14,7 @@
             { data: 'fullName', render: function (d) { return '<strong>' + fiEsc(d) + '</strong>'; } },
             { data: 'email' },
             { data: 'role' },
+            { data: 'isStudentVerified', orderable: false, render: function (d, t, r) { return d ? '<span class="badge fi-student-badge" title="' + fiEsc(r.studentEmail) + '"><i class="bi bi-patch-check-fill"></i> Doğrulandı</span>' : '<span class="text-secondary">–</span>'; } },
             { data: 'noShowCount' },
             { data: 'bannedUntil', render: function (d, t, r) { return r.isBanned ? '<span class="badge text-bg-danger">' + fiEsc(d) + ' tarihine kadar</span>' : '<span class="text-secondary">–</span>'; } },
             { data: 'createdAt' },

@@ -5,21 +5,18 @@
 }
 <div class="container py-5">
     <div class="fi-panel mx-auto" style="max-width: 620px">
-        <h1 class="h3 mb-1" style="color: var(--fi-navy)">Kayıt ol</h1>
-        <p class="text-secondary">Zaten hesabın var mı? <a asp-action="Login">Giriş yap</a></p>
-
         <form asp-action="Register" method="post" novalidate>
-            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" role="alert"></div>
+            <partial name="_AccountTypeTabs" model="Model.AccountType" />
 
-            <fieldset class="mb-3">
-                <legend class="form-label fs-6">Hesap türü</legend>
-                <div class="fi-segment" role="radiogroup">
-                    <input type="radio" class="btn-check" asp-for="AccountType" value="@AccountType.User" id="type-user" />
-                    <label class="btn btn-outline-primary" for="type-user"><i class="bi bi-person" aria-hidden="true"></i> Kullanıcı (öğrenci)</label>
-                    <input type="radio" class="btn-check" asp-for="AccountType" value="@AccountType.Business" id="type-business" />
-                    <label class="btn btn-outline-primary" for="type-business"><i class="bi bi-shop" aria-hidden="true"></i> İşletme</label>
-                </div>
-            </fieldset>
+            <h1 class="h3 mb-1" style="color: var(--fi-navy)">
+                <span class="js-for-user @(isBusiness ? "d-none" : "")">Kullanıcı kaydı</span>
+                <span class="js-for-business @(isBusiness ? "" : "d-none")">İşletme kaydı</span>
+            </h1>
+            <p class="text-secondary">
+                <span class="js-for-user @(isBusiness ? "d-none" : "")">Öğrenciysen kayıttan sonra okul e-postanla doğrulama yapıp öğrenci fırsatlarından yararlanabilirsin. Zaten hesabın var mı? <a asp-action="Login" asp-route-type="User">Giriş yap</a></span>
+                <span class="js-for-business @(isBusiness ? "" : "d-none")">Kayıttan sonra yönetici onayıyla paket ilanı açabilirsiniz. Zaten kayıtlı mısınız? <a asp-action="Login" asp-route-type="Business">İşletme girişi</a></span>
+            </p>
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" role="alert"></div>
 
             <div class="row g-3">
                 <div class="col-12">
@@ -83,7 +80,10 @@
     <script>
         // Hesap türüne göre işletme alanlarını göster/gizle
         $('input[name="AccountType"]').on('change', function () {
-            $('#business-fields').toggleClass('d-none', this.value !== 'Business');
+            var business = this.value === 'Business';
+            $('#business-fields').toggleClass('d-none', !business);
+            $('.js-for-business').toggleClass('d-none', !business);
+            $('.js-for-user').toggleClass('d-none', business);
         });
     </script>
 }

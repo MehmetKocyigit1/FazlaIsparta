@@ -16,5 +16,11 @@ namespace FazlaISPARTA.ViewModels.Packages
 
         /// <summary>Giriş yapan kullanıcının bu pakette bekleyen rezervasyonu varsa teslim kodu.</summary>
         public string? MyPickupCode { get; set; }
+
+        /// <summary>Giriş yapan kullanıcı öğrenci doğrulamasını yapmış mı?</summary>
+        public bool IsStudentVerified { get; set; }
+
+        /// <summary>Bu kullanıcının ödeyeceği fiyat (doğrulanmış öğrenciyse ve öğrenci fiyatı varsa o).</summary>
+        public decimal PriceForMe => IsStudentVerified && Card.StudentPrice.HasValue ? Card.StudentPrice.Value : Card.DiscountedPrice;
     }
 }

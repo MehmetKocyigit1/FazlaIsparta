@@ -52,6 +52,16 @@
     });
     $.validator.unobtrusive.adapters.addBool('mustbetrue');
 
+    // ---- StudentEmail: alan adı .edu.tr ile bitmeli ----
+    $.validator.addMethod('studentemail', function (value) {
+        if (!value) return true;
+        var at = value.lastIndexOf('@');
+        if (at <= 0) return false;
+        var domain = value.substr(at + 1).trim().toLowerCase();
+        return domain.length > 7 && domain.slice(-7) === '.edu.tr';
+    });
+    $.validator.unobtrusive.adapters.addBool('studentemail');
+
     // Bağımlı alan değişince diğer alanı yeniden doğrula (ör. normal fiyat değişince indirimli fiyat kontrolü güncellensin)
     $(document).on('change', 'input', function () {
         var $form = $(this.form);

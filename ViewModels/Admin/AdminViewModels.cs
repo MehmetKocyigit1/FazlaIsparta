@@ -142,6 +142,8 @@ namespace FazlaISPARTA.ViewModels.Admin
         public int NoShowCount { get; set; }
         public string? BannedUntil { get; set; }
         public bool IsBanned { get; set; }
+        public bool IsStudentVerified { get; set; }
+        public string? StudentEmail { get; set; }
         public string CreatedAt { get; set; } = string.Empty;
     }
 

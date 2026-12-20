@@ -10,6 +10,7 @@ namespace FazlaISPARTA.Data.Configurations
         {
             builder.Property(r => r.PickupCode).IsRequired().HasMaxLength(6).IsFixedLength();
             builder.Property(r => r.Status).HasConversion<string>().HasMaxLength(20);
+            builder.Property(r => r.Price).HasPrecision(10, 2);
 
             // Rezervasyonu olan paket silinemez (Restrict).
             builder.HasOne(r => r.Package)

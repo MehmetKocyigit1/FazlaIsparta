@@ -35,6 +35,8 @@ ISUBÜ Bilgisayar Mühendisliği · BLG-305 Web Teknolojileri ve Programlama · 
 | İşletme (Kampüs Kahve) | kafe@fazlaisparta.com | Isletme123! |
 | Öğrenci | ogrenci@fazlaisparta.com | Ogrenci123! |
 
+> Örnek öğrenci hesabı doğrulanmamış gelir; denemek için girişten sonra açılan sayfaya `.edu.tr` ile biten herhangi bir adres (ör. `2112012345@ogr.isparta.edu.tr`) yazabilirsiniz. Seed'de öğrenci fiyatlı, öğrenciye ekstralı ve sadece öğrencilere özel birer paket var.
+
 > Örnek paketlerin teslim saatleri, veritabanının oluşturulduğu andan 2–5 saat sonrasına ayarlanır. Paketler süresi geçince otomatik kapanır; yeni örnek veri için veritabanını silip (`Drop-Database`) uygulamayı yeniden başlatabilirsiniz.
 
 ### Yayın
@@ -53,6 +55,9 @@ MonsterASP.NET adımları: [`docs/YAYIN.md`](docs/YAYIN.md). Yayından önce adm
 - **Favorilerinden:** Favori işletmelerin aktif paketleri ana sayfada ayrı bölümde.
 - **Kişisel etki ve rozetler:** Kurtarılan paket, tasarruf, tahmini kg ve 6 rozet (`/Impact`).
 - **Açılış saatleri:** İşletme haftalık saatlerini girer; sitede "Şu an açık / kapalı" gösterilir.
+- **Kullanıcı / İşletme girişi:** Giriş ve kayıt sayfalarında iki sekme; işletme hesabı kullanıcı sekmesinden (ya da tersi) giremez.
+- **Öğrenci doğrulama:** Kullanıcı giriş yaptıktan sonra okul e-postasını (.edu.tr) girer; bir okul e-postası sadece bir hesapta kullanılabilir (`/Student`). Proje kapsamında e-posta gönderimi olmadığı için adrese kod gönderilmez, alan adı ve tekillik kontrol edilir.
+- **Öğrenci fırsatları:** İşletme pakete öğrenci fiyatı, "sadece doğrulanmış öğrenciler" seçeneği ve "öğrencilere ekstra" (ör. yanında çay) ekleyebilir. Öğrenci fiyatı rezervasyonda otomatik uygulanır. Paket listesinde "Öğrenci fırsatları" filtresi var.
 
 ## Klasör yapısı
 

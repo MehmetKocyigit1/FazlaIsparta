@@ -7,6 +7,8 @@ namespace FazlaISPARTA.ViewModels.Packages
         public string Title { get; set; } = string.Empty;
         public string Category { get; set; } = string.Empty;
         public string Price { get; set; } = string.Empty;
+        /// <summary>Öğrenci seçenekleri özeti (ör. "Öğrenci: 20,00 ₺ · Sadece öğrenci").</summary>
+        public string? StudentInfo { get; set; }
         public string Stock { get; set; } = string.Empty;
         public string Pickup { get; set; } = string.Empty;
         public string Status { get; set; } = string.Empty;

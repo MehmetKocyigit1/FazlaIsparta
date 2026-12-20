@@ -217,3 +217,22 @@ h1, h2, h3, .fi-display { font-family: var(--fi-font-display); letter-spacing: -
 .fi-badge .progress-bar { background: var(--fi-lavender); }
 
 .dropdown-menu { border: 0; border-radius: 14px; box-shadow: 0 10px 30px rgba(20,40,75,.15); }
+
+/* ---- Giriş / kayıt: Kullanıcı – İşletme sekmeleri ---- */
+.fi-account-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; background: #EEF1F7; padding: .35rem; border-radius: 16px; margin-bottom: 1.5rem; }
+.fi-account-tabs label { display: flex; align-items: center; gap: .65rem; padding: .7rem .85rem; border-radius: 12px; cursor: pointer; color: var(--fi-navy); transition: background .15s, color .15s; }
+.fi-account-tabs label i { font-size: 1.35rem; }
+.fi-account-tabs label span { display: flex; flex-direction: column; line-height: 1.2; }
+.fi-account-tabs label small { font-size: .75rem; color: #5B6577; }
+.fi-account-tabs .btn-check:checked + label { background: var(--fi-navy); color: var(--fi-cream); box-shadow: 0 4px 12px rgba(20,40,75,.25); }
+.fi-account-tabs .btn-check:checked + label small { color: #C9D2E3; }
+.fi-account-tabs .btn-check:focus-visible + label { outline: 3px solid var(--fi-rose-soft); }
+
+/* ---- Öğrenci ---- */
+.fi-student-badge { background: var(--fi-lavender-soft); color: var(--fi-lavender); font-weight: 600; }
+.fi-student-icon { width: 52px; height: 52px; border-radius: 16px; background: var(--fi-lavender-soft); color: var(--fi-lavender); display: inline-flex; align-items: center; justify-content: center; font-size: 1.6rem; }
+.fi-student-perks li { display: flex; gap: .6rem; align-items: center; padding: .35rem 0; }
+.fi-student-perks i { color: var(--fi-lavender); font-size: 1.1rem; }
+.fi-student-box { background: var(--fi-lavender-soft); border-radius: 14px; padding: .85rem 1rem; color: #3D2F6E; }
+.fi-student-box .price { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 1.4rem; color: var(--fi-lavender); }
+.fi-card .fi-student-line { font-size: .8rem; color: var(--fi-lavender); font-weight: 600; }

@@ -65,3 +65,9 @@ table.dataTable thead th { color: #55625C; font-weight: 600; }
 /* SweetAlert2 */
 .swal2-confirm.swal2-styled { background-color: var(--fi-navy) !important; border-radius: 12px !important; }
 .card-header.d-flex::after { display: none; } /* AdminLTE clearfix, flex hizalamayı bozmasın */
+
+/* Öğrenci seçenekleri (paket formu ve tablolar) */
+.fi-student-form { background: #EFEBF8; border-radius: 14px; padding: 1rem; }
+.fi-student-form .fw-semibold { color: var(--fi-lavender); }
+.fi-student-badge { background: #DCD4F0; color: #6E5BA8; font-weight: 600; }
+.fi-student-text { color: #6E5BA8; }

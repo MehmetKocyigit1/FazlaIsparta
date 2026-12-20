@@ -23,6 +23,10 @@ namespace FazlaISPARTA.ViewModels.Packages
         [Display(Name = "Sırala")]
         public string Sort { get; set; } = "newest";
 
+        /// <summary>Sadece öğrenci fırsatı olan paketler (öğrenci fiyatı, öğrenciye özel ya da öğrenciye ekstra).</summary>
+        [Display(Name = "Öğrenci fırsatları")]
+        public bool Student { get; set; }
+
         public int Page { get; set; } = 1;
 
         // Sonuçlar ve açılır listeler (controller doldurur)

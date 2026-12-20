@@ -29,7 +29,9 @@ namespace FazlaISPARTA.ViewModels.Reservations
         public DateTime CreatedAtUtc { get; set; }
         public string CreatedText { get; set; } = string.Empty;
         public decimal OriginalPrice { get; set; }
-        public decimal DiscountedPrice { get; set; }
+        /// <summary>Teslimde ödenecek tutar (rezervasyon anında sabitlendi).</summary>
+        public decimal Price { get; set; }
+        public bool IsStudentPrice { get; set; }
         public bool CanCancel { get; set; }
         public bool CanReview { get; set; }
         public int? MyRating { get; set; }
@@ -70,6 +72,8 @@ namespace FazlaISPARTA.ViewModels.Reservations
         public string Package { get; set; } = string.Empty;
         public string Pickup { get; set; } = string.Empty;
         public string CreatedAt { get; set; } = string.Empty;
+        public string Price { get; set; } = string.Empty;
+        public bool IsStudentPrice { get; set; }
         public string Status { get; set; } = string.Empty;
         public string StatusText { get; set; } = string.Empty;
     }

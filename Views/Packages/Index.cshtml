@@ -23,16 +23,23 @@
                     <option value="">Tüm ilçeler</option>
                 </select>
             </div>
-            <div class="col-sm-6 col-lg-3">
+            <div class="col-sm-6 col-lg-2">
                 <label asp-for="MaxPrice" class="form-label"></label>
                 <div class="input-group">
                     <input asp-for="MaxPrice" type="number" min="0" step="1" class="form-control" placeholder="Örn. 100" />
                     <span class="input-group-text">₺</span>
                 </div>
             </div>
-            <div class="col-sm-6 col-lg-3">
+            <div class="col-sm-6 col-lg-2">
                 <label asp-for="Sort" class="form-label"></label>
                 <select asp-for="Sort" asp-items="Model.SortOptions" class="form-select"></select>
+            </div>
+            <div class="col-sm-6 col-lg-2">
+                <div class="form-check form-switch mb-2">
+                    @* Düz checkbox: işaretliyse URL'ye student=true eklenir *@
+                    <input class="form-check-input" type="checkbox" role="switch" id="student" name="student" value="true" @(Model.Student ? "checked" : null) />
+                    <label class="form-check-label" for="student"><i class="bi bi-mortarboard" aria-hidden="true"></i> Öğrenci fırsatları</label>
+                </div>
             </div>
             <div class="col-sm-6 col-lg-3 d-flex gap-2">
                 <button type="submit" class="btn btn-primary flex-grow-1"><i class="bi bi-funnel" aria-hidden="true"></i> Filtrele</button>
@@ -64,18 +71,18 @@
                 <ul class="pagination justify-content-center flex-wrap">
                     <li class="page-item @(r.HasPrevious ? "" : "disabled")">
                         <a class="page-link" asp-action="Index" asp-route-category="@Model.Category" asp-route-district="@Model.District"
-                           asp-route-maxPrice="@Model.MaxPrice" asp-route-sort="@Model.Sort" asp-route-page="@(r.Page - 1)" aria-label="Önceki"><i class="bi bi-chevron-left"></i></a>
+                           asp-route-maxPrice="@Model.MaxPrice" asp-route-sort="@Model.Sort" asp-route-student="@(Model.Student ? "true" : null)" asp-route-page="@(r.Page - 1)" aria-label="Önceki"><i class="bi bi-chevron-left"></i></a>
                     </li>
                     @for (int i = 1; i <= r.TotalPages; i++)
                     {
                         <li class="page-item @(i == r.Page ? "active" : "")">
                             <a class="page-link" asp-action="Index" asp-route-category="@Model.Category" asp-route-district="@Model.District"
-                               asp-route-maxPrice="@Model.MaxPrice" asp-route-sort="@Model.Sort" asp-route-page="@i">@i</a>
+                               asp-route-maxPrice="@Model.MaxPrice" asp-route-sort="@Model.Sort" asp-route-student="@(Model.Student ? "true" : null)" asp-route-page="@i">@i</a>
                         </li>
                     }
                     <li class="page-item @(r.HasNext ? "" : "disabled")">
                         <a class="page-link" asp-action="Index" asp-route-category="@Model.Category" asp-route-district="@Model.District"
-                           asp-route-maxPrice="@Model.MaxPrice" asp-route-sort="@Model.Sort" asp-route-page="@(r.Page + 1)" aria-label="Sonraki"><i class="bi bi-chevron-right"></i></a>
+                           asp-route-maxPrice="@Model.MaxPrice" asp-route-sort="@Model.Sort" asp-route-student="@(Model.Student ? "true" : null)" asp-route-page="@(r.Page + 1)" aria-label="Sonraki"><i class="bi bi-chevron-right"></i></a>
                     </li>
                 </ul>
             </nav>
