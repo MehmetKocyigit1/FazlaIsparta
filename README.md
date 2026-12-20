@@ -18,7 +18,7 @@ ISUBÜ Bilgisayar Mühendisliği · BLG-305 Web Teknolojileri ve Programlama · 
 ## Çalıştırma
 
 1. `FazlaISPARTA.sln` dosyasını Visual Studio 2022 (17.8+) ile açın. .NET 8 SDK gerekir.
-2. Bağlantı cümlesi `appsettings.json` içindedir (varsayılan: LocalDB, veritabanı `FazlaIspartaDb`).
+2. Bağlantı cümlesi `appsettings.json` içindedir: bilgisayardaki SQL Server (`localhost`, Windows kimlik doğrulaması), veritabanı `FazlaIspartaDb`. Farklı bir sunucu adı kullanıyorsanız (ör. `.\\SQLEXPRESS`) sadece `Server=` kısmını değiştirin.
 3. `F5` ile başlatın. Uygulama ilk açılışta migration'ları **kendisi uygular** ve örnek verileri ekler (`Data/SeedData.cs`); `Update-Database` çalıştırmak gerekmez.
 
 - Public site: `/`
